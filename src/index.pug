@@ -1,0 +1,79 @@
+doctype html
+html(lang="ja")
+  head
+    meta(charset="UTF-8")
+    meta(http-equiv="X-UA-Compatible", content="IE=edge")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Hirosson
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.7.6/dist/css/uikit.min.css" />
+
+  body
+    .outer.uk-light.uk-background-secondary
+      .uk-container.uk-container-small.container
+        main.content
+          h1.content__title.uk-text-bolder.uk-padding-small.uk-margin-remove-bottom.uk-padding-remove-bottom This is Hirosson
+          ui.uk-iconnav.uk-margin-large-bottom
+            li
+              a(uk-icon="icon: twitter", href="https://twitter.com/messages/compose?recipient_id=800526391854776321", target="_blank", rel="noopener noreferrer")
+            li
+              a(uk-icon="icon: instagram" href="https://www.instagram.com/hirosson/", target="_blank", rel="noopener noreferrer")
+            li
+              a(uk-icon="icon: soundcloud" href="https://soundcloud.com/hirosson", target="_blank", rel="noopener noreferrer")
+            li
+              a(uk-icon="icon: youtube" href="https://www.youtube.com/channel/UCb1Zd6C1KgjyxvUFu5279lA", target="_blank", rel="noopener noreferrer")
+            li
+              a(uk-icon="icon: github" href="https://github.com/hirosson/", target="_blank", rel="noopener noreferrer")
+            li 
+              a(href="https://www.mixcloud.com/HIROSSON/", target="_blank", rel="noopener noreferrer")
+                span(uk-icon="icon: link")
+                | MixCloud
+          .uk-flex.uk-flex-wrap
+            figure.uk-commnet-header.uk-margin-right
+              img(src="/image/hirosson.jpg", alt="", srcset="", width="200")
+            div(class="uk-width-expand@s")
+              h2.desc__title.uk-text-small.uk-text-emphasis Description
+              p.desc__text.uk-text-large.uk-light.uk-text-emphasis DJ, Designer, Web Developer
+              p.desc__text.uk-text-small.uk-light #House #DubStep #Hip-Hop #UK-Garage #Flyer_Design #Artwork_Design #Frontend #React #ESNEXT #Pug #Sass #TypeScript
+              p.desc__text.uk-text-small.uk-light 依頼はTwitter/InstagramのDMまで
+              ui.uk-iconnav
+                li
+                  a(href="https://twitter.com/messages/compose?recipient_id=800526391854776321", target="_blank", rel="noopener noreferrer")
+                    span(uk-icon="icon: twitter")
+                    | Twiiter DM
+                li
+                  a(href="https://www.instagram.com/hirosson/", target="_blank", rel="noopener noreferrer")
+                    span(uk-icon="icon: instagram")
+                    | Instagram Page
+
+          .uk-margin-large-top
+            ui(uk-accordion="multiple: true").uk-margin-large-top
+              li
+                a.uk-accordion-title(href="#") DJ Mix Collection (Live Streaming Archives)
+                .uk-accordion-content
+                  h3.uk-light.uk-text-emphasis 
+                    a(href="https://www.youtube.com/channel/UCb1Zd6C1KgjyxvUFu5279lA", target="_blank", rel="noopener noreferrer")
+                      |  YouTube
+                  p.desc__text.uk-text-small.uk-light  #DubStep
+                  iframe(width="100%" height="300" src='https://www.youtube.com/embed/weQpSFi-VYE' title='YouTube video player' frameborder='0' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture' allowfullscreen='')
+                  h3.uk-light.uk-text-emphasis 
+                    a(href="https://soundcloud.com/hirosson", target="_blank", rel="noopener noreferrer")
+                      |  SoundCloud
+                  p.desc__text.uk-text-small.uk-light  #House
+                  iframe(width='100%' height='166' scrolling='no' frameborder='no' allow='autoplay' src='https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/794410687&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true')
+                  h3.uk-light.uk-text-emphasis 
+                    a(href="https://www.mixcloud.com/HIROSSON/", target="_blank", rel="noopener noreferrer")
+                      |  MixCloud
+                  p.desc__text.uk-text-small.uk-light  #House
+                  iframe(width='100%' height='120' src='https://www.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2FHIROSSON%2Fgroovy-house-mix-youtube-live-apr26%2F' frameborder='0')
+
+              li
+                a.uk-accordion-title(href="#") Flyer Design Collection
+                .uk-accordion-content
+                  ul.uk-list
+                    li
+                      a.uk-link-text(href="https://www.instagram.com/hirosson/", target="_blank", rel="noopener noreferrer") フライヤー作例（instagram 一覧）
+                    li
+                      a.uk-link-text(href="https://www.instagram.com/stories/highlights/18095214664120039/", target="_blank", rel="noopener noreferrer") 作例２（Instagram Stories）
+                  p
+                    blockquote.instagram-media(data-instgrm-permalink='https://www.instagram.com/p/CQpdSpPtBIL/?utm_source=ig_embed&utm_campaign=loading' data-instgrm-version='14' style=' background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);')
+                    script(async='' src='//www.instagram.com/embed.js')

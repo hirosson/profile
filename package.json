@@ -30,6 +30,7 @@
     "webpack-dev-server": "^3.11.2"
   },
   "dependencies": {
-    "destyle.css": "^2.0.2"
+    "destyle.css": "^2.0.2",
+    "uikit": "^3.7.6"
   }
 }
