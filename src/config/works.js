@@ -4,6 +4,6 @@
 //   2. 下に1行足す。url は ?utm_... などのパラメータを付けない。上から順に表示。
 
 module.exports = [
-  { url: 'https://www.instagram.com/p/DJDh3y_TEP1/', image: '/image/works/ikb527.webp', title: 'IKB527' },
+  { url: 'https://www.instagram.com/p/DJDh3y_TEP1/', image: '/image/works/ikb527.webp', title: 'IKB527 Towel' },
   { url: 'https://www.instagram.com/p/CqzopKLJWCa/', image: '/image/works/tkck-progress2.webp', title: 'TkCk — Progress II' },
 ];
