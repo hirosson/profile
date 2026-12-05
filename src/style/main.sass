@@ -1,23 +1,680 @@
-@import url('https://fonts.googleapis.com/css2?family=Festive&display=swap')
+@import 'destyle.css/destyle.css'
 
-img
+// ===== tokens (RAW DANCE visual language) =====
+$lime: #d7f23a
+$ink: #12120d
+$cream: #eef3c9
+$muted: rgba(238, 243, 201, .62)
+$line: rgba(238, 243, 201, .18)
+$wide: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif
+$body: 'Archivo', 'Helvetica Neue', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', Meiryo, sans-serif
+
+@mixin heavy
+  font-family: $wide
+  font-weight: 900
+  font-stretch: 125%
+  font-variation-settings: 'wdth' 125
+  letter-spacing: -.01em
+  text-transform: uppercase
+  line-height: .9
+
+html
+  -webkit-text-size-adjust: 100%
+  overflow-x: clip
+  scroll-behavior: smooth
+
+body
+  background: $ink
+  color: $cream
+  font-family: $body
+  font-size: 16px
+  line-height: 1.7
+  -webkit-font-smoothing: antialiased
+  overflow-x: hidden
+
+img, video
+  display: block
   max-width: 100%
+  height: auto
 
-.outer
-  min-height: 90vh
-  padding-bottom: 10vh
+a
+  color: inherit
 
-.container
-  padding-top: 2vh
+::selection
+  background: $lime
+  color: $ink
 
-.content
+:focus-visible
+  outline: 2px solid $lime
+  outline-offset: 3px
+
+[hidden]
+  display: none !important
+
+// stretched heavy type (Helvetica Neue Black + scaleX feel)
+.wide
+  display: inline-block
+  transform: scaleX(1.12)
+  transform-origin: left center
+
+// ===== film grain =====
+.grain
+  position: fixed
+  inset: 0
+  z-index: 100
+  pointer-events: none
+  opacity: .14
+  mix-blend-mode: overlay
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+  animation: grain .9s steps(3) infinite
+
+@keyframes grain
+  0%
+    background-position: 0 0
+  33%
+    background-position: -70px 40px
+  66%
+    background-position: 50px -60px
+  100%
+    background-position: 0 0
+
+@media (prefers-reduced-motion: reduce)
+  .grain
+    animation: none
+  html
+    scroll-behavior: auto
+
+// ===== top bar =====
+.topbar
+  position: sticky
+  top: 0
+  z-index: 50
+  padding-top: env(safe-area-inset-top)
+  background: rgba(18, 18, 13, .88)
+  backdrop-filter: blur(8px)
+  -webkit-backdrop-filter: blur(8px)
+  border-bottom: 1px solid $line
+  &__row
+    display: flex
+    align-items: center
+    justify-content: space-between
+    padding: 10px 16px 6px
+  &__logo
+    @include heavy
+    font-size: 15px
+    text-decoration: none
+    letter-spacing: .04em
+  &__cta
+    @include heavy
+    font-size: 11px
+    letter-spacing: .08em
+    text-decoration: none
+    padding: 7px 12px
+    border-radius: 999px
+    background: $lime
+    color: $ink
+  &__nav
+    display: flex
+    gap: 12px
+    justify-content: space-between
+    padding: 4px 16px 10px
+    overflow-x: auto
+    scrollbar-width: none
+    -webkit-overflow-scrolling: touch
+    &::-webkit-scrollbar
+      display: none
+    a
+      @include heavy
+      flex: none
+      font-size: 10px
+      letter-spacing: .06em
+      text-decoration: none
+      color: $muted
+      transition: color .2s
+      &:hover, &:focus-visible
+        color: $lime
+  @media (min-width: 960px)
+    display: flex
+    align-items: center
+    gap: 32px
+    padding: 14px 32px
+    &__row
+      display: contents
+    &__nav
+      order: 1
+      padding: 0
+      gap: 24px
+      justify-content: flex-start
+      margin-right: auto
+    &__cta
+      order: 2
+
+html
+  scroll-padding-top: 96px
+
+// ===== shared =====
+.kicker, .label
+  @include heavy
+  font-size: 13px
+  letter-spacing: .14em
+  line-height: 1.2
+  color: $lime
+
+.section-title
+  @include heavy
+  .wide
+    transform: none
+  font-size: clamp(34px, 9vw, 64px)
+  margin-bottom: 20px
+
+.tags
+  font-size: 13px
+  color: $muted
+  word-break: break-word
+
+.btns, .stores
+  display: flex
+  flex-wrap: wrap
+  gap: 8px
+
+.btn, .store
+  @include heavy
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  min-height: 46px
+  padding: 0 18px
+  font-size: 13px
+  letter-spacing: .04em
+  text-decoration: none
+  border: 2px solid $cream
+  border-radius: 999px
+  transition: background .2s, color .2s, border-color .2s
+  &:hover
+    background: $cream
+    color: $ink
+
+.store
+  background: $lime
+  border-color: $lime
+  color: $ink
+  &:hover
+    background: $cream
+    border-color: $cream
+
+// ===== RAW DANCE hero =====
+.release
+  position: relative
+  display: grid
+  gap: 22px
+  padding: 24px 16px 48px
+  max-width: 1180px
+  margin: 0 auto
+  grid-template-areas: "head" "status" "art" "tracks"
+  &::before
+    // lime glow like the poster
+    content: ''
+    position: absolute
+    z-index: -1
+    top: -10%
+    left: -20%
+    width: 120%
+    height: 70%
+    background: radial-gradient(ellipse at 30% 30%, rgba(215, 242, 58, .32), transparent 60%)
+    filter: blur(20px)
+    pointer-events: none
+
+  &__head
+    grid-area: head
   &__title
-    font-family: 'Festive', cursive
-    font-size: 5rem
+    @include heavy
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    font-size: clamp(52px, 16.6vw, 168px)
+    line-height: .86
+    margin: 10px 0 14px
+    color: $cream
+  &__date
+    display: flex
+    flex-wrap: wrap
+    align-items: baseline
+    gap: 4px 12px
+    time
+      @include heavy
+      font-size: clamp(26px, 7.4vw, 40px)
+      color: $lime
+  &__date-label
+    @include heavy
+    font-size: 12px
+    letter-spacing: .14em
+    color: $muted
+    width: 100%
+  &__date-sub
+    font-size: 12px
+    letter-spacing: .08em
+    text-transform: uppercase
+    color: $muted
 
-// .desc
-//   display: flex
-//   &__wrap
-//     margin-right: 10%
-//   &__image
-//     width: 200px
+  &__art
+    grid-area: art
+  &__tracks
+    grid-area: tracks
+  &__meta
+    margin-top: 14px
+    font-size: 12px
+    letter-spacing: .06em
+    text-transform: uppercase
+    color: $muted
+
+.jacket
+  width: 100%
+  aspect-ratio: 1 / 1
+  box-shadow: 0 30px 80px -20px rgba(215, 242, 58, .35)
+
+// countdown / OUT NOW
+.status
+  grid-area: status
+  background: $lime
+  color: $ink
+  padding: 16px
+  border-radius: 4px
+  &__label
+    @include heavy
+    font-size: 12px
+    letter-spacing: .14em
+    margin-bottom: 8px
+  &__out
+    @include heavy
+    white-space: nowrap
+    font-size: clamp(34px, 10.6vw, 84px)
+    margin: 2px 0 10px
+  &__note
+    font-size: 13px
+    font-weight: 700
+    letter-spacing: .04em
+  .stores
+    margin-top: 14px
+    display: grid
+    grid-template-columns: repeat(2, 1fr)
+    @media (min-width: 640px)
+      display: flex
+  .store
+    background: $ink
+    border-color: $ink
+    color: $lime
+    padding: 0 10px
+    font-size: 11px
+    letter-spacing: 0
+    white-space: nowrap
+    &:hover
+      background: $cream
+      border-color: $cream
+      color: $ink
+
+.countdown
+  display: grid
+  grid-template-columns: repeat(4, 1fr)
+  gap: 6px
+  &__unit
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    border-left: 2px solid $ink
+    padding-left: 8px
+  &__num
+    @include heavy
+    font-size: clamp(32px, 10vw, 56px)
+    font-variant-numeric: tabular-nums
+    line-height: 1
+  &__cap
+    @include heavy
+    font-size: 10px
+    letter-spacing: .14em
+    margin-top: 4px
+
+.tracks
+  margin-top: 10px
+  border-top: 1px solid $line
+  li
+    display: flex
+    align-items: baseline
+    gap: 14px
+    padding: 12px 0
+    border-bottom: 1px solid $line
+  &__no
+    @include heavy
+    font-size: 14px
+    color: $lime
+  &__name
+    font-size: 20px
+    font-weight: 700
+    line-height: 1.3
+    small
+      font-size: 14px
+      font-weight: 500
+      color: $muted
+
+@media (min-width: 960px)
+  .release
+    padding: 56px 32px 96px
+    column-gap: 56px
+    row-gap: 28px
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
+    grid-template-areas: "head art" "status art" "tracks art"
+    grid-template-rows: auto auto 1fr
+    align-items: start
+    &__title
+      font-size: clamp(72px, 6.6vw, 96px)
+    &__art
+      position: sticky
+      top: 80px
+
+// ===== sections =====
+.section
+  max-width: 1180px
+  margin: 0 auto
+  padding: 56px 16px
+  border-top: 1px solid $line
+  @media (min-width: 960px)
+    padding: 88px 32px
+
+.section-lead
+  color: $muted
+  margin: -8px 0 20px
+
+// gigs
+.gig-list
+  border-top: 1px solid $line
+.gig
+  display: grid
+  grid-template-columns: 78px 1fr
+  gap: 14px
+  align-items: start
+  padding: 14px 0
+  border-bottom: 1px solid $line
+  @media (min-width: 640px)
+    grid-template-columns: 120px 1fr
+    padding: 18px 0
+  &__date
+    display: flex
+    flex-direction: column
+  &__md
+    @include heavy
+    font-size: 24px
+    color: $lime
+    line-height: 1
+    @media (min-width: 640px)
+      font-size: 32px
+  &__dow
+    @include heavy
+    font-size: 10px
+    letter-spacing: .14em
+    color: $muted
+    margin-top: 6px
+  &__event
+    font-size: 17px
+    font-weight: 800
+    line-height: 1.35
+    @media (min-width: 640px)
+      font-size: 20px
+    a
+      text-decoration: underline
+      text-underline-offset: 3px
+  &__note
+    @include heavy
+    display: inline-block
+    margin-left: 8px
+    padding: 2px 7px
+    font-size: 9px
+    letter-spacing: .08em
+    vertical-align: 3px
+    border: 1px solid $lime
+    color: $lime
+    border-radius: 999px
+    line-height: 1.4
+    text-transform: none
+  &__venue, &__time
+    font-size: 13px
+    color: $muted
+    margin-top: 2px
+
+// about
+.about
+  &__inner
+    display: grid
+    gap: 24px
+    @media (min-width: 640px)
+      grid-template-columns: 200px 1fr
+      gap: 40px
+      align-items: start
+  &__photo
+    width: 140px
+    height: 140px
+    object-fit: cover
+    border-radius: 50%
+    filter: grayscale(1) contrast(1.1)
+    @media (min-width: 640px)
+      width: 200px
+      height: 200px
+  &__name
+    @include heavy
+    font-size: 24px
+    color: $lime
+    margin-bottom: 14px
+    small
+      display: block
+      margin-top: 8px
+      line-height: 1.6
+      font-size: 11px
+      letter-spacing: .1em
+      color: $muted
+  &__lead
+    max-width: 36em
+    font-size: 17px
+    font-weight: 800
+    line-height: 1.7
+    margin-bottom: 14px
+  &__bio
+    max-width: 40em
+    font-size: 15px
+    line-height: 1.95
+    margin-bottom: 10px
+    &--en
+      font-size: 13px
+      line-height: 1.75
+      color: $muted
+    &:not(&--en) + &--en
+      margin-top: 18px
+
+// tracks (SoundCloud)
+.tracks-head
+  display: flex
+  justify-content: space-between
+  align-items: baseline
+  gap: 12px
+  &__link
+    font-size: 12px
+    color: $muted
+    text-decoration: none
+    white-space: nowrap
+    &:hover
+      color: $lime
+.songs
+  .player__frame--sc
+    height: 300px
+
+// played at / recent
+.played
+  margin-top: 36px
+  max-width: 640px
+  .label
+    margin-bottom: 6px
+  &__note
+    font-size: 12px
+    color: $muted
+    margin-bottom: 12px
+  &__recent
+    border-top: 1px solid $line
+    li
+      display: grid
+      grid-template-columns: 86px 1fr
+      gap: 10px
+      padding: 9px 0
+      font-size: 13px
+      color: $muted
+      border-bottom: 1px solid $line
+    time
+      @include heavy
+      font-size: 12px
+      color: $lime
+      line-height: 1.6
+    b
+      color: $cream
+      font-weight: 700
+  &__ra
+    display: inline-block
+    margin-top: 12px
+    font-size: 12px
+    color: $muted
+    text-decoration: none
+    &:hover
+      color: $lime
+
+// mixes
+.mixes__grid
+  margin-bottom: 24px
+  .player
+    display: grid
+    gap: 10px
+    @media (min-width: 960px)
+      grid-template-columns: 1fr 1fr
+      gap: 16px
+  .player__head
+    margin-bottom: 0
+    @media (min-width: 960px)
+      grid-column: 1 / -1
+.player
+  &__head
+    display: flex
+    justify-content: space-between
+    align-items: baseline
+    margin-bottom: 8px
+    h3
+      @include heavy
+      font-size: 14px
+      letter-spacing: .08em
+    a
+      font-size: 12px
+      color: $muted
+      text-decoration: none
+      &:hover
+        color: $lime
+  &__frame
+    background: rgba(238, 243, 201, .05)
+    border: 1px solid $line
+    iframe
+      display: block
+      width: 100%
+      height: 100%
+    &--sc
+      height: 360px
+    &--mc
+      height: 120px
+
+.btn--wide
+  width: 100%
+  @media (min-width: 640px)
+    width: auto
+
+// works (dark cards linking to Instagram)
+.work-cards
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 10px
+  margin-bottom: 20px
+  @media (min-width: 960px)
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    gap: 16px
+
+.work-card
+  display: flex
+  flex-direction: column
+  height: 100%
+  text-decoration: none
+  background: #0b0b08
+  border: 1px solid $line
+  border-radius: 4px
+  overflow: hidden
+  transition: border-color .2s, transform .2s
+  &:hover, &:focus-visible
+    border-color: $lime
+    transform: translateY(-2px)
+  &__img
+    aspect-ratio: 1 / 1
+    background: #000
+    img
+      width: 100%
+      height: 100%
+      object-fit: contain
+  &__body
+    display: flex
+    flex-direction: column
+    gap: 4px
+    padding: 10px 12px 12px
+    border-top: 1px solid $line
+  &__title
+    @include heavy
+    text-transform: none
+    font-size: 13px
+    letter-spacing: .02em
+    line-height: 1.3
+  &__link
+    font-size: 11px
+    color: $muted
+  &:hover &__link
+    color: $lime
+
+// contact
+.btn--primary
+  background: $lime
+  border-color: $lime
+  color: $ink
+  min-height: 54px
+  padding: 0 28px
+  font-size: 15px
+  &:hover
+    background: $cream
+    border-color: $cream
+
+.links
+  display: grid
+  grid-template-columns: repeat(2, 1fr)
+  gap: 8px
+  margin-top: 28px
+  @media (min-width: 640px)
+    grid-template-columns: repeat(5, 1fr)
+  a
+    @include heavy
+    display: flex
+    align-items: center
+    justify-content: space-between
+    min-height: 52px
+    padding: 0 14px
+    font-size: 12px
+    letter-spacing: .04em
+    text-decoration: none
+    border: 1px solid $line
+    transition: background .2s, color .2s
+    &::after
+      content: '↗'
+    &:hover
+      background: $lime
+      color: $ink
+
+.footer
+  padding: 32px 16px calc(32px + env(safe-area-inset-bottom))
+  text-align: center
+  font-size: 12px
+  color: $muted
+  border-top: 1px solid $line

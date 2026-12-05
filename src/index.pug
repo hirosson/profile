@@ -1,92 +1,220 @@
+- var siteUrl = 'https://hirosson.netlify.app/'
+- var ogTitle = 'Hirosson – RAW DANCE (1st EP) 2026.12.25'
+- var ogDesc = 'Hirosson 1st EP「RAW DANCE」2026.12.25 Release on all stores. 01 Talk, talk, talk / 02 Think Co-Prod.NPACHI / 03 Kru. BACKROLLLIFE'
+- var ext = { target: '_blank', rel: 'noopener noreferrer' }
 doctype html
 html(lang="ja")
-  head(prefix='og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#')
+  head(prefix='og: http://ogp.me/ns#')
     meta(charset="UTF-8")
-    meta(http-equiv="X-UA-Compatible", content="IE=edge")
-    meta(name="viewport", content="width=device-width, initial-scale=1.0")
-    title Hirosson
-    meta(name="description", content="DJ、デザイナー、WEBエンジニアのHirossonのWebサイト")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0, viewport-fit=cover")
+    title= ogTitle
+    meta(name="description", content=ogDesc)
+    meta(name="theme-color", content="#12120d")
+    link(rel="canonical", href=siteUrl)
     link(rel="shortcut icon", href="/image/favicon.ico", type="image/x-icon")
-    meta(property='og:title' content='Hirosson')
-    meta(property='og:type' content='website')
-    meta(property='og:url' content='https://angry-panini-d09f20.netlify.app/')
-    meta(property='og:image' content='https://angry-panini-d09f20.netlify.app/image/hirosson.jpg')
-    meta(property='og:site_name' content='This is Hisson')
-    meta(property='og:description' content='DJ、デザイナー、WEBエンジニアのHirossonのWebサイト')
-    meta(name='twitter:card' content='summary')
-    meta(name='google-site-verification' content='bxog3TBcUcAFHX8Z1cnJnfrPP_Xe5z5qPiv16kgoBZE')
+    link(rel="apple-touch-icon", href="/image/raw-dance-jacket-720.webp")
+    meta(property='og:title', content=ogTitle)
+    meta(property='og:type', content='website')
+    meta(property='og:url', content=siteUrl)
+    meta(property='og:image', content=siteUrl + 'image/ogp.jpg')
+    meta(property='og:image:width', content='1200')
+    meta(property='og:image:height', content='630')
+    meta(property='og:image:alt', content='Hirosson 1st EP RAW DANCE jacket')
+    meta(property='og:site_name', content='Hirosson')
+    meta(property='og:description', content=ogDesc)
+    meta(property='og:locale', content='ja_JP')
+    meta(name='twitter:card', content='summary_large_image')
+    meta(name='twitter:title', content=ogTitle)
+    meta(name='twitter:description', content=ogDesc)
+    meta(name='twitter:image', content=siteUrl + 'image/ogp.jpg')
+    meta(name='google-site-verification', content='bxog3TBcUcAFHX8Z1cnJnfrPP_Xe5z5qPiv16kgoBZE')
+    link(rel="preconnect", href="https://fonts.googleapis.com")
+    link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin)
+    link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap")
+    link(rel="preload", as="image", href="/image/raw-dance-jacket-720.webp", type="image/webp")
+    script(type="application/ld+json").
+      {"@context":"https://schema.org","@type":"MusicAlbum","name":"RAW DANCE","albumProductionType":"https://schema.org/StudioAlbum","albumReleaseType":"https://schema.org/EPRelease","byArtist":{"@type":"MusicGroup","name":"Hirosson"},"datePublished":"2026-12-25","recordLabel":{"@type":"Organization","name":"BACKROLLLIFE"},"image":"https://hirosson.netlify.app/image/raw-dance-jacket.jpg","numTracks":3,"track":[{"@type":"MusicRecording","position":1,"name":"Talk, talk, talk"},{"@type":"MusicRecording","position":2,"name":"Think Co-Prod.NPACHI"},{"@type":"MusicRecording","position":3,"name":"Kru"}]}
 
   body
-    .outer.uk-light.uk-background-secondary
-      .uk-container.uk-container-small.container
-        main.content
-          h1.content__title.uk-text-bolder.uk-padding-small.uk-margin-remove-bottom.uk-padding-remove-bottom This is Hirosson
-          ui.uk-iconnav.uk-margin-large-bottom
-            li
-              a(uk-icon="icon: twitter", href="https://twitter.com/messages/compose?recipient_id=800526391854776321", target="_blank", rel="noopener noreferrer")
-            li
-              a(uk-icon="icon: instagram" href="https://www.instagram.com/hirosson/", target="_blank", rel="noopener noreferrer")
-            li
-              a(uk-icon="icon: soundcloud" href="https://soundcloud.com/hirosson", target="_blank", rel="noopener noreferrer")
-            li
-              a(uk-icon="icon: youtube" href="https://www.youtube.com/channel/UCb1Zd6C1KgjyxvUFu5279lA", target="_blank", rel="noopener noreferrer")
-            li
-              a(uk-icon="icon: github" href="https://github.com/hirosson/", target="_blank", rel="noopener noreferrer")
-            li 
-              a(href="https://www.mixcloud.com/HIROSSON/", target="_blank", rel="noopener noreferrer")
-                span(uk-icon="icon: link")
-                | MixCloud
-          //- aside(uk-alert).uk-margin-large-bottom
-          //-   p 
-          //-     span.uk-text-warning.uk-text-italic Upcoming Event Information
-          //-   ul.uk-list
-          //-     li
-          //-       span.uk-text-bold [2022/02/03 Thr] 
-          //-       br
-          //-       | 歌舞伎町 Bar Honey Bee "Funky Junction"
-          .uk-flex.uk-flex-wrap
-            figure.uk-commnet-header.uk-margin-right
-              img(src="/image/hirosson.jpg", alt="", srcset="", width="200")
-            div(class="uk-width-expand@s")
-              h2.desc__title.uk-text-small.uk-text-emphasis Description
-              p.desc__text.uk-text-large.uk-light.uk-text-emphasis DJ, Designer, Web Developer
-              p.desc__text.uk-text-small.uk-light #House #DubStep #Hip-Hop #UK-Garage #Flyer_Design #Artwork_Design #Frontend #React #ESNEXT #Pug #Sass #TypeScript
-              p.desc__text.uk-text-small.uk-light 依頼はTwitter/InstagramのDMまで
-              ui.uk-iconnav
-                li
-                  a(href="https://twitter.com/messages/compose?recipient_id=800526391854776321", target="_blank", rel="noopener noreferrer")
-                    span(uk-icon="icon: twitter")
-                    | Twiiter DM
-                li
-                  a(href="https://www.instagram.com/hirosson/", target="_blank", rel="noopener noreferrer")
-                    span(uk-icon="icon: instagram")
-                    | Instagram Page
+    .grain(aria-hidden="true")
 
-          .uk-margin-large-top
-            h2.uk-text-small Works
-            ui(uk-accordion="multiple: true").uk-margin-large-top
-              li
-                a.uk-accordion-title(href="#") DJ Mix Collection (Live Streaming Archives)
-                .uk-accordion-content
-                  h3.uk-light.uk-text-emphasis 
-                    a(href="https://www.youtube.com/channel/UCb1Zd6C1KgjyxvUFu5279lA", target="_blank", rel="noopener noreferrer")
-                      |  YouTube
-                  p.desc__text.uk-text-small.uk-light  #DubStep
-                  iframe(width="100%" height="300" src='https://www.youtube.com/embed/weQpSFi-VYE' title='YouTube video player' frameborder='0' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture' allowfullscreen='')
-                  h3.uk-light.uk-text-emphasis 
-                    a(href="https://soundcloud.com/hirosson", target="_blank", rel="noopener noreferrer")
-                      |  SoundCloud
-                  p.desc__text.uk-text-small.uk-light  #House
-                  iframe(width='100%' height='166' scrolling='no' frameborder='no' allow='autoplay' src='https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/794410687&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true')
+    - var days = ['SUN','MON','TUE','WED','THU','FRI','SAT']
+    - var dow = function (d) { var p = d.split('-'); return days[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()]; }
+    - var md = function (d) { var p = d.split('-'); return p[1] + '.' + p[2]; }
 
+    header.topbar
+      .topbar__row
+        a.topbar__logo(href="#top") HIROSSON
+        a.topbar__cta(href="https://ig.me/m/hirosson")&attributes(ext) BOOKING
+      nav.topbar__nav(aria-label="セクション")
+        a(href="#raw-dance") EP
+        a(href="#tracks") TRACKS
+        a(href="#gigs", data-gigs-nav) GIGS
+        a(href="#about") ABOUT
+        a(href="#mixes") MIXES
+        a(href="#works") WORKS
+        a(href="#contact") CONTACT
+
+    main#top
+      //- ===== 1. RAW DANCE hero =====
+      section#raw-dance.release(data-release, aria-labelledby="release-title")
+        .release__head
+          p.kicker HIROSSON 1ST EP
+          h1#release-title.release__title
+            span.wide RAW
+            span.wide DANCE
+          p.release__date
+            span.release__date-label Release
+            time(datetime="2026-12-25") 2026.12.25
+            span.release__date-sub all stores / BACKROLLLIFE
+
+        //- before release: countdown / after release: OUT NOW + store buttons
+        .status
+          .status__pre(data-pre)
+            p.status__label Release in
+            .countdown(data-countdown, aria-live="off")
+              .countdown__unit
+                span.countdown__num(data-d) --
+                span.countdown__cap DAYS
+              .countdown__unit
+                span.countdown__num(data-h) --
+                span.countdown__cap HRS
+              .countdown__unit
+                span.countdown__num(data-m) --
+                span.countdown__cap MIN
+              .countdown__unit
+                span.countdown__num(data-s) --
+                span.countdown__cap SEC
+            .stores(data-presave hidden)
+          .status__post(data-post hidden)
+            p.status__out
+              span.wide OUT NOW
+            p.status__note(data-stores-note) Spotify / Apple Music / YouTube Music / Amazon Music / iTunes ほか各ストアで配信中
+            .stores(data-stores)
+
+        .release__art
+          picture
+            source(type="image/webp", srcset="/image/raw-dance-jacket-720.webp 720w, /image/raw-dance-jacket.webp 1200w", sizes="(min-width: 960px) 460px, 92vw")
+            img.jacket(src="/image/raw-dance-jacket.jpg", alt="RAW DANCE - Hirosson ジャケット", width="1200", height="1200", fetchpriority="high")
+
+        .release__tracks
+          h2.label Tracklist
+          ol.tracks
+            li
+              span.tracks__no 01
+              span.tracks__name Talk, talk, talk
+            li
+              span.tracks__no 02
+              span.tracks__name Think
+                small  Co-Prod.NPACHI
+            li
+              span.tracks__no 03
+              span.tracks__name Kru
+          p.release__meta House / Techno — Label: BACKROLLLIFE
+
+      //- ===== Tracks（自作曲 / SoundCloud） =====
+      section#tracks.section.songs(aria-labelledby="tracks-title")
+        .tracks-head
+          h2#tracks-title.section-title
+            span.wide Tracks
+          a.tracks-head__link(href=mixes.soundcloud.profile)&attributes(ext) SoundCloud ↗
+        p.section-lead Hirosson の自作曲
+        .player__frame.player__frame--sc
+          iframe(data-src='https://w.soundcloud.com/player/?url=' + encodeURIComponent(mixes.soundcloud.profile) + '&color=%23d7f23a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false', title="Hirosson tracks on SoundCloud", allow="autoplay", scrolling="no", frameborder="no")
+
+      //- ===== 2. Upcoming Gigs =====
+      section#gigs.section.gigs(data-gigs, aria-labelledby="gigs-title")
+        h2#gigs-title.section-title
+          span.wide Upcoming Gigs
+        ol.gig-list
+          each g in gigs
+            li.gig(data-date=g.date)
+              time.gig__date(datetime=g.date)
+                span.gig__md= md(g.date)
+                span.gig__dow= dow(g.date)
+              .gig__body
+                p.gig__event
+                  if g.url
+                    a(href=g.url)&attributes(ext)= g.event
+                  else
+                    = g.event
+                  if g.note
+                    span.gig__note= g.note
+                p.gig__venue= g.venue
+                if g.time
+                  p.gig__time= g.time
+
+      //- ===== 3. About =====
+      section#about.section.about(aria-labelledby="about-title")
+        h2#about-title.section-title
+          span.wide About
+        .about__inner
+          picture
+            source(type="image/webp", srcset="/image/hirosson-profile.webp")
+            img.about__photo(src="/image/hirosson-profile.jpg", alt="Hirosson", width="480", height="480", loading="lazy", decoding="async")
+          div
+            p.about__name Hirosson
+              small  DJ / Producer / Designer / Web Engineer — Tokyo
+            p.about__lead= about.bio.lead
+            each para in about.bio.ja
+              p.about__bio= para
+            each para in about.bio.en
+              p.about__bio.about__bio--en(lang="en")= para
+
+        .played
+          h3.label Recent on Resident Advisor
+          p.played__note Resident Advisor に掲載された最近の出演から抜粋
+          ul.played__recent
+            each r in about.recent
               li
-                a.uk-accordion-title(href="#") Flyer Design Collection
-                .uk-accordion-content
-                  ul.uk-list
-                    li
-                      a.uk-link-text(href="https://www.instagram.com/hirosson/", target="_blank", rel="noopener noreferrer") フライヤー作例（instagram 一覧）
-                    li
-                      a.uk-link-text(href="https://www.instagram.com/stories/highlights/18095214664120039/", target="_blank", rel="noopener noreferrer") 作例２（Instagram Stories）
-                  p
-                    blockquote.instagram-media(data-instgrm-permalink='https://www.instagram.com/p/CQpdSpPtBIL/?utm_source=ig_embed&utm_campaign=loading' data-instgrm-version='14' style=' background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);')
-                    script(async='' src='//www.instagram.com/embed.js')
+                time(datetime=r.date)= r.date.replace(/-/g, '.')
+                span
+                  b= r.event
+                  |  @ #{r.venue}
+          a.played__ra(href=about.ra)&attributes(ext) Resident Advisor で全部見る ↗
+
+      //- ===== 4. Mixes =====
+      section#mixes.section.mixes(aria-labelledby="mixes-title")
+        h2#mixes-title.section-title
+          span.wide Mixes
+        .mixes__grid
+          .player
+            .player__head
+              h3 Mixcloud
+              a(href=mixes.mixcloud.profile)&attributes(ext) Profile ↗
+            each m in mixes.mixcloud.mixes
+              .player__frame.player__frame--mc
+                iframe(data-src='https://player-widget.mixcloud.com/?hide_cover=1&feed=' + encodeURIComponent(m.key), title='Mixcloud: ' + m.title, allow="autoplay", frameborder="0")
+        a.btn.btn--wide(href=mixes.youtube.channel)&attributes(ext) YouTube — Live archives ↗
+
+      //- ===== 5. Design Works =====
+      section#works.section.works(aria-labelledby="works-title")
+        h2#works-title.section-title
+          span.wide Design Works
+        ul.work-cards
+          each w in works
+            li
+              a.work-card(href=w.url)&attributes(ext)
+                .work-card__img
+                  img(src=w.image, alt=w.title, width="800", height="800", loading="lazy", decoding="async")
+                .work-card__body
+                  span.work-card__title= w.title
+                  span.work-card__link Instagram ↗
+        .btns
+          a.btn(href="https://www.instagram.com/hirosson/")&attributes(ext) More on Instagram ↗
+
+      //- ===== 6. Contact / Links =====
+      section#contact.section.contact(aria-labelledby="contact-title")
+        h2#contact-title.section-title
+          span.wide Contact
+        p.section-lead ブッキング・デザインのご依頼は Instagram の DM まで。
+        a.btn.btn--primary(href="https://ig.me/m/hirosson")&attributes(ext) Instagram DM ↗
+        ul.links
+          li: a(href="https://www.instagram.com/hirosson/")&attributes(ext) Instagram
+          li: a(href=mixes.soundcloud.profile)&attributes(ext) SoundCloud
+          li: a(href=mixes.mixcloud.profile)&attributes(ext) Mixcloud
+          li: a(href=mixes.youtube.channel)&attributes(ext) YouTube
+          li: a(href=about.ra)&attributes(ext) Resident Advisor
+
+    footer.footer
+      p © Hirosson / BACKROLLLIFE
