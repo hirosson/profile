@@ -77,52 +77,6 @@ function initRelease() {
   timer = setInterval(tick, 1000);
 }
 
-function initReel() {
-  var video = document.querySelector('[data-reel]');
-  var btn = document.querySelector('[data-sound]');
-  if (!video || !btn) return;
-  var label = btn.querySelector('[data-sound-label]');
-  var state = document.querySelector('[data-sound-state]');
-  var iconOn = btn.querySelector('[data-icon-on]');
-  var iconOff = btn.querySelector('[data-icon-off]');
-  video.muted = true;
-
-  function render() {
-    var on = !video.muted;
-    btn.setAttribute('aria-pressed', String(on));
-    btn.setAttribute('aria-label', on ? 'リール動画をミュートする' : 'リール動画の音声をオンにする');
-    label.textContent = on ? 'MUTE' : 'TAP FOR SOUND';
-    if (state) state.textContent = on ? '音声オン' : '音声オフ — ボタンで再生';
-    iconOn.style.display = on ? '' : 'none';
-    iconOff.style.display = on ? 'none' : '';
-    btn.classList.toggle('is-on', on);
-  }
-  function toggle() {
-    video.muted = !video.muted;
-    if (video.paused) video.play();
-    render();
-  }
-  btn.addEventListener('click', toggle);
-  // 動画そのものをタップしても音声を切り替え
-  video.addEventListener('click', toggle);
-  video.addEventListener('volumechange', render);
-
-  // 画面外では止めて通信・電池を節約
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          var p = video.play();
-          if (p && p.catch) p.catch(function () {});
-        } else {
-          video.pause();
-        }
-      });
-    }, { threshold: 0.25 }).observe(video);
-  }
-  render();
-}
-
 // 今日（日本時間）より前のギグを隠す。残りゼロならセクションごと隠す
 function initGigs() {
   var section = document.querySelector('[data-gigs]');
@@ -165,6 +119,5 @@ function initLazyFrames() {
 }
 
 initRelease();
-initReel();
 initGigs();
 initLazyFrames();

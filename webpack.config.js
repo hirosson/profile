@@ -123,7 +123,6 @@ module.exports = {
     new CopyPlugin({
       patterns: [
         { from: 'src/image', to: 'image' },
-        { from: 'src/video', to: 'video' },
       ],
     }),
   ],

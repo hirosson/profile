@@ -210,7 +210,7 @@ html
   padding: 24px 16px 48px
   max-width: 1180px
   margin: 0 auto
-  grid-template-areas: "head" "status" "art" "tracks" "reel"
+  grid-template-areas: "head" "status" "art" "tracks"
   &::before
     // lime glow like the poster
     content: ''
@@ -260,8 +260,6 @@ html
     grid-area: art
   &__tracks
     grid-area: tracks
-  &__reel
-    grid-area: reel
   &__meta
     margin-top: 14px
     font-size: 12px
@@ -357,84 +355,20 @@ html
       font-weight: 500
       color: $muted
 
-// reel
-.reel
-  position: relative
-  max-width: 420px
-  margin: 0 auto
-  &__video
-    width: 100%
-    aspect-ratio: 9 / 16
-    object-fit: cover
-    border-radius: 6px
-    background: #000
-    cursor: pointer
-  &__sound
-    @include heavy
-    position: absolute
-    right: 10px
-    top: 10px
-    display: inline-flex
-    align-items: center
-    gap: 8px
-    min-height: 44px
-    padding: 0 16px 0 12px
-    font-size: 12px
-    letter-spacing: .06em
-    border-radius: 999px
-    background: $lime
-    color: $ink
-    border: 0
-    box-shadow: 0 4px 18px rgba(0, 0, 0, .45)
-    cursor: pointer
-    animation: pulse 2.4s ease-in-out infinite
-    &.is-on
-      background: rgba(18, 18, 13, .82)
-      color: $cream
-      border: 1px solid $line
-      animation: none
-  &__icon
-    flex: none
-  &__cap
-    display: flex
-    justify-content: space-between
-    gap: 12px
-    margin-top: 8px
-    font-size: 12px
-    color: $muted
-    span:first-child
-      @include heavy
-      font-size: 11px
-      letter-spacing: .12em
-      color: $cream
-
-@keyframes pulse
-  0%, 100%
-    transform: scale(1)
-  50%
-    transform: scale(1.05)
-
-@media (prefers-reduced-motion: reduce)
-  .reel__sound
-    animation: none
-
 @media (min-width: 960px)
   .release
     padding: 56px 32px 96px
     column-gap: 56px
     row-gap: 28px
-    grid-template-columns: minmax(0, 1fr) 380px
-    grid-template-areas: "head reel" "status reel" "art reel" "tracks reel"
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
+    grid-template-areas: "head art" "status art" "tracks art"
+    grid-template-rows: auto auto 1fr
     align-items: start
     &__title
-      font-size: clamp(96px, 8.4vw, 124px)
-    &__reel
+      font-size: clamp(72px, 6.6vw, 96px)
+    &__art
       position: sticky
       top: 80px
-  .release__art, .release__tracks
-    max-width: 560px
-  .reel
-    max-width: none
 
 // ===== sections =====
 .section
