@@ -114,7 +114,10 @@ module.exports = {
       filename: 'style/style.css',
     }),
     new CopyPlugin({
-      patterns: [{ from: 'src/image', to: 'image' }],
+      patterns: [
+        { from: 'src/image', to: 'image' },
+        { from: 'src/video', to: 'video' },
+      ],
     }),
   ],
   //source-map タイプのソースマップを出力
