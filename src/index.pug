@@ -160,9 +160,6 @@ html(lang="ja")
               p.about__bio= para
             each para in about.bio.en
               p.about__bio.about__bio--en(lang="en")= para
-            ul.genres
-              each t in ['House', 'Techno', 'UK Garage', 'Dubstep', 'Hip-Hop']
-                li= t
 
         .played
           h3.label Recent on Resident Advisor
@@ -194,7 +191,6 @@ html(lang="ja")
       section#works.section.works(aria-labelledby="works-title")
         h2#works-title.section-title
           span.wide Design Works
-        p.section-lead フライヤー / アートワークのデザインも手がけています。
         ul.work-cards
           each w in works
             li
