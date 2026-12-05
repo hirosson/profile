@@ -118,27 +118,6 @@ function initLazyFrames() {
   for (var j = 0; j < frames.length; j++) io.observe(frames[j]);
 }
 
-// Instagram の埋め込みは Design Works に近づいたときだけ読み込む
-function initInstagram() {
-  var el = document.querySelector('[data-instagram]');
-  if (!el) return;
-  function load() {
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.instagram.com/embed.js';
-    document.body.appendChild(s);
-  }
-  if (!('IntersectionObserver' in window)) return load();
-  var io = new IntersectionObserver(function (entries) {
-    if (entries[0].isIntersecting) {
-      io.disconnect();
-      load();
-    }
-  }, { rootMargin: '400px 0px' });
-  io.observe(el);
-}
-
 initRelease();
-initInstagram();
 initGigs();
 initLazyFrames();

@@ -194,11 +194,15 @@ html(lang="ja")
         h2#works-title.section-title
           span.wide Design Works
         p.section-lead フライヤー / アートワークのデザインも手がけています。
-        .ig-grid(data-instagram)
-          each url in works
-            .ig-grid__item
-              blockquote.instagram-media(data-instgrm-permalink=url, data-instgrm-version="14")
-                a(href=url)&attributes(ext) Instagram で見る ↗
+        ul.work-cards
+          each w in works
+            li
+              a.work-card(href=w.url)&attributes(ext)
+                .work-card__img
+                  img(src=w.image, alt=w.title, width="800", height="800", loading="lazy", decoding="async")
+                .work-card__body
+                  span.work-card__title= w.title
+                  span.work-card__link Instagram ↗
         .btns
           a.btn(href="https://www.instagram.com/hirosson/")&attributes(ext) More on Instagram ↗
 
