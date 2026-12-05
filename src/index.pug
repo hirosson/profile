@@ -154,7 +154,7 @@ html(lang="ja")
             img.about__photo(src="/image/hirosson-profile.jpg", alt="Hirosson", width="480", height="480", loading="lazy", decoding="async")
           div
             p.about__name Hirosson
-              small  DJ / Producer / Designer — Tokyo
+              small  DJ / Producer / Designer / Web Engineer — Tokyo
             p.about__lead= about.bio.lead
             each para in about.bio.ja
               p.about__bio= para
@@ -166,7 +166,7 @@ html(lang="ja")
 
         .played
           h3.label Recent on Resident Advisor
-          p.played__note Resident Advisor に掲載された最近の出演から抜粋（すべての出演ではありません）
+          p.played__note Resident Advisor に掲載された最近の出演から抜粋
           ul.played__recent
             each r in about.recent
               li
