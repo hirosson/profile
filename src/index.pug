@@ -165,7 +165,8 @@ html(lang="ja")
                 li= t
 
         .played
-          h3.label Recent
+          h3.label Recent on Resident Advisor
+          p.played__note Resident Advisor に掲載された最近の出演から抜粋（すべての出演ではありません）
           ul.played__recent
             each r in about.recent
               li
@@ -173,7 +174,7 @@ html(lang="ja")
                 span
                   b= r.event
                   |  @ #{r.venue}
-          a.played__ra(href=about.ra)&attributes(ext) Resident Advisor ↗
+          a.played__ra(href=about.ra)&attributes(ext) Resident Advisor で全部見る ↗
 
       //- ===== 4. Mixes =====
       section#mixes.section.mixes(aria-labelledby="mixes-title")
