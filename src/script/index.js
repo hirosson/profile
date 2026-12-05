@@ -82,18 +82,29 @@ function initReel() {
   var btn = document.querySelector('[data-sound]');
   if (!video || !btn) return;
   var label = btn.querySelector('[data-sound-label]');
+  var state = document.querySelector('[data-sound-state]');
+  var iconOn = btn.querySelector('[data-icon-on]');
+  var iconOff = btn.querySelector('[data-icon-off]');
   video.muted = true;
 
   function render() {
-    btn.setAttribute('aria-pressed', String(!video.muted));
-    label.textContent = video.muted ? '🔇 SOUND OFF' : '🔊 SOUND ON';
-    btn.classList.toggle('is-on', !video.muted);
+    var on = !video.muted;
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', on ? 'リール動画をミュートする' : 'リール動画の音声をオンにする');
+    label.textContent = on ? 'MUTE' : 'TAP FOR SOUND';
+    if (state) state.textContent = on ? '音声オン' : '音声オフ — ボタンで再生';
+    iconOn.style.display = on ? '' : 'none';
+    iconOff.style.display = on ? 'none' : '';
+    btn.classList.toggle('is-on', on);
   }
-  btn.addEventListener('click', function () {
+  function toggle() {
     video.muted = !video.muted;
     if (video.paused) video.play();
     render();
-  });
+  }
+  btn.addEventListener('click', toggle);
+  // 動画そのものをタップしても音声を切り替え
+  video.addEventListener('click', toggle);
   video.addEventListener('volumechange', render);
 
   // 画面外では止めて通信・電池を節約
@@ -112,19 +123,48 @@ function initReel() {
   render();
 }
 
-function initInstagram() {
-  var d = document.querySelector('[data-instagram]');
-  if (!d) return;
-  d.addEventListener('toggle', function () {
-    if (!d.open || d.dataset.loaded) return;
-    d.dataset.loaded = '1';
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.instagram.com/embed.js';
-    document.body.appendChild(s);
-  });
+// 今日（日本時間）より前のギグを隠す。残りゼロならセクションごと隠す
+function initGigs() {
+  var section = document.querySelector('[data-gigs]');
+  if (!section) return;
+  var today = new Date(now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  var items = section.querySelectorAll('[data-date]');
+  var visible = 0;
+  for (var i = 0; i < items.length; i++) {
+    var upcoming = items[i].getAttribute('data-date') >= today;
+    items[i].hidden = !upcoming;
+    if (upcoming) visible++;
+  }
+  if (!visible) {
+    section.hidden = true;
+    var nav = document.querySelector('[data-gigs-nav]');
+    if (nav) nav.hidden = true;
+  }
+}
+
+// プレイヤー（iframe）は近づいたときだけ読み込む
+function initLazyFrames() {
+  var frames = document.querySelectorAll('iframe[data-src]');
+  function load(f) {
+    if (f.src) return;
+    f.src = f.getAttribute('data-src');
+  }
+  if (!('IntersectionObserver' in window)) {
+    for (var i = 0; i < frames.length; i++) load(frames[i]);
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        load(e.target);
+        io.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '300px 0px' });
+  for (var j = 0; j < frames.length; j++) io.observe(frames[j]);
 }
 
 initRelease();
 initReel();
-initInstagram();
+initGigs();
+initLazyFrames();

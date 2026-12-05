@@ -38,16 +38,25 @@ html(lang="ja")
   body
     .grain(aria-hidden="true")
 
+    - var days = ['SUN','MON','TUE','WED','THU','FRI','SAT']
+    - var dow = function (d) { var p = d.split('-'); return days[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()]; }
+    - var md = function (d) { var p = d.split('-'); return p[1] + '.' + p[2]; }
+
     header.topbar
-      a.topbar__logo(href="#top") HIROSSON
-      nav.topbar__nav(aria-label="SNS")
-        a(href="https://www.instagram.com/hirosson/")&attributes(ext) IG
-        a(href="https://twitter.com/hirosson")&attributes(ext) X
-        a(href="https://soundcloud.com/hirosson")&attributes(ext) SC
+      .topbar__row
+        a.topbar__logo(href="#top") HIROSSON
+        a.topbar__cta(href="https://ig.me/m/hirosson")&attributes(ext) BOOKING
+      nav.topbar__nav(aria-label="セクション")
+        a(href="#raw-dance") EP
+        a(href="#gigs", data-gigs-nav) GIGS
+        a(href="#about") ABOUT
+        a(href="#mixes") MIXES
+        a(href="#works") WORKS
+        a(href="#contact") CONTACT
 
     main#top
-      //- ===== RAW DANCE hero =====
-      section.release(data-release, aria-labelledby="release-title")
+      //- ===== 1. RAW DANCE hero =====
+      section#raw-dance.release(data-release, aria-labelledby="release-title")
         .release__head
           p.kicker HIROSSON 1ST EP
           h1#release-title.release__title
@@ -103,54 +112,101 @@ html(lang="ja")
           p.release__meta House / Techno — Label: BACKROLLLIFE
 
         .release__reel
-          .reel
+          figure.reel
             video.reel__video(data-reel, src="/video/raw-dance-reel.mp4", poster="/image/raw-dance-reel-poster.jpg", width="540", height="960", autoplay, muted, loop, playsinline, preload="metadata", aria-label="RAW DANCE teaser reel")
-            button.reel__sound(type="button", data-sound, aria-pressed="false")
-              span(data-sound-label) 🔇 SOUND OFF
+            button.reel__sound(type="button", data-sound, aria-pressed="false", aria-label="リール動画の音声をオンにする")
+              svg.reel__icon(viewBox="0 0 24 24", width="18", height="18", aria-hidden="true")
+                path(d="M4 9v6h4l5 4V5L8 9H4z", fill="currentColor")
+                g(data-icon-off)
+                  path(d="M16 9l5 6M21 9l-5 6", stroke="currentColor", stroke-width="2", stroke-linecap="round", fill="none")
+                g(data-icon-on)
+                  path(d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12", stroke="currentColor", stroke-width="2", stroke-linecap="round", fill="none")
+              span(data-sound-label) TAP FOR SOUND
+            figcaption.reel__cap
+              span Teaser reel
+              span(data-sound-state) 音声オフ — ボタンで再生
 
-      //- ===== Profile =====
-      section.profile(aria-labelledby="profile-title")
-        .profile__inner
-          img.profile__photo(src="/image/hirosson.jpg", alt="Hirosson", width="200", height="200", loading="lazy")
+      //- ===== 2. Upcoming Gigs =====
+      section#gigs.section.gigs(data-gigs, aria-labelledby="gigs-title")
+        h2#gigs-title.section-title
+          span.wide Upcoming Gigs
+        ol.gig-list
+          each g in gigs
+            li.gig(data-date=g.date)
+              time.gig__date(datetime=g.date)
+                span.gig__md= md(g.date)
+                span.gig__dow= dow(g.date)
+              .gig__body
+                p.gig__event
+                  if g.url
+                    a(href=g.url)&attributes(ext)= g.event
+                  else
+                    = g.event
+                  if g.note
+                    span.gig__note= g.note
+                p.gig__venue= g.venue
+                if g.time
+                  p.gig__time= g.time
+
+      //- ===== 3. About =====
+      section#about.section.about(aria-labelledby="about-title")
+        h2#about-title.section-title
+          span.wide About
+        .about__inner
+          img.about__photo(src="/image/hirosson.jpg", alt="Hirosson", width="200", height="200", loading="lazy")
           div
-            h2#profile-title.section-title
-              span.wide This is Hirosson
-            p.profile__lead DJ, Designer, Web Developer
-            p.tags #House #DubStep #Hip-Hop #UK-Garage #Flyer_Design #Artwork_Design #Frontend #React #ESNEXT #Pug #Sass #TypeScript
-            p 依頼はTwitter/InstagramのDMまで
-            .btns
-              a.btn(href="https://twitter.com/messages/compose?recipient_id=800526391854776321")&attributes(ext) Twitter DM ↗
-              a.btn(href="https://www.instagram.com/hirosson/")&attributes(ext) Instagram ↗
+            p.about__name Hirosson
+              small  DJ / Producer / Designer — Tokyo
+            p.about__bio 池袋BED出身。2014年からDJとして活動し、EXODUS（clubasia）、Oll Korrect、MANOS などのパーティーや、88 block、ONE shinjuku、青山蜂などのフロアでジャンルを横断してプレイ。TkCk、THE BLANKET SIBERIES のバックDJも務める。2026年から楽曲制作を始め、12月に1st EP『RAW DANCE』を BACKROLLLIFE からリリース。
+            ul.genres
+              each t in ['House', 'Techno', 'UK Garage', 'Dubstep', 'Hip-Hop']
+                li= t
 
-        ul.links
-          li: a(href="https://twitter.com/messages/compose?recipient_id=800526391854776321")&attributes(ext) Twitter
-          li: a(href="https://www.instagram.com/hirosson/")&attributes(ext) Instagram
-          li: a(href="https://soundcloud.com/hirosson")&attributes(ext) SoundCloud
-          li: a(href="https://www.youtube.com/channel/UCb1Zd6C1KgjyxvUFu5279lA")&attributes(ext) YouTube
-          li: a(href="https://github.com/hirosson/")&attributes(ext) GitHub
-          li: a(href="https://www.mixcloud.com/HIROSSON/")&attributes(ext) Mixcloud
+      //- ===== 4. Mixes =====
+      section#mixes.section.mixes(aria-labelledby="mixes-title")
+        h2#mixes-title.section-title
+          span.wide Mixes
+        .mixes__grid
+          .player
+            .player__head
+              h3 SoundCloud
+              a(href=mixes.soundcloud.profile)&attributes(ext) Profile ↗
+            .player__frame.player__frame--sc
+              iframe(data-src='https://w.soundcloud.com/player/?url=' + encodeURIComponent(mixes.soundcloud.profile) + '&color=%23d7f23a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false', title="Hirosson on SoundCloud", allow="autoplay", scrolling="no", frameborder="no")
+          .player
+            .player__head
+              h3 Mixcloud
+              a(href=mixes.mixcloud.profile)&attributes(ext) Profile ↗
+            .player__frame.player__frame--mc
+              iframe(data-src='https://player-widget.mixcloud.com/?hide_cover=1&feed=' + encodeURIComponent(mixes.mixcloud.key), title='Mixcloud: ' + mixes.mixcloud.title, allow="autoplay", frameborder="0")
+        a.btn.btn--wide(href=mixes.youtube.channel)&attributes(ext) YouTube — Live archives ↗
 
-      //- ===== Works =====
-      section.works(aria-labelledby="works-title")
+      //- ===== 5. Design Works =====
+      section#works.section.works(aria-labelledby="works-title")
         h2#works-title.section-title
-          span.wide Works
-        details.work
-          summary DJ Mix Collection (Live Streaming Archives)
-          .work__body
-            h3: a(href="https://www.youtube.com/channel/UCb1Zd6C1KgjyxvUFu5279lA")&attributes(ext) YouTube ↗
-            p.tags #DubStep
-            .embed.embed--video
-              iframe(src='https://www.youtube.com/embed/weQpSFi-VYE', title='YouTube video player', loading="lazy", frameborder='0', allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen='')
-            h3: a(href="https://soundcloud.com/hirosson")&attributes(ext) SoundCloud ↗
-            p.tags #House
-            iframe(width='100%', height='166', scrolling='no', frameborder='no', allow='autoplay', loading="lazy", title="SoundCloud player", src='https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/794410687&color=%23d7f23a&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true')
-        details.work(data-instagram)
-          summary Flyer Design Collection
-          .work__body
-            ul.work__list
-              li: a(href="https://www.instagram.com/hirosson/")&attributes(ext) フライヤー作例（instagram 一覧） ↗
-              li: a(href="https://www.instagram.com/stories/highlights/18095214664120039/")&attributes(ext) 作例２（Instagram Stories） ↗
-            blockquote.instagram-media(data-instgrm-permalink='https://www.instagram.com/p/CQpdSpPtBIL/?utm_source=ig_embed&utm_campaign=loading', data-instgrm-version='14')
+          span.wide Design Works
+        p.section-lead フライヤー / アートワークのデザインも手がけています。
+        ul.works-grid
+          each w in works
+            li.works-grid__item
+              figure
+                img(src=w.src, alt=w.title, width=w.width, height=w.height, loading="lazy", decoding="async")
+                figcaption= w.title
+        .btns
+          a.btn(href="https://www.instagram.com/hirosson/")&attributes(ext) More on Instagram ↗
+          a.btn(href="https://www.instagram.com/stories/highlights/18095214664120039/")&attributes(ext) Stories highlight ↗
+
+      //- ===== 6. Contact / Links =====
+      section#contact.section.contact(aria-labelledby="contact-title")
+        h2#contact-title.section-title
+          span.wide Contact
+        p.section-lead ブッキング・デザインのご依頼は Instagram の DM まで。
+        a.btn.btn--primary(href="https://ig.me/m/hirosson")&attributes(ext) Instagram DM ↗
+        ul.links
+          li: a(href="https://www.instagram.com/hirosson/")&attributes(ext) Instagram
+          li: a(href=mixes.soundcloud.profile)&attributes(ext) SoundCloud
+          li: a(href=mixes.mixcloud.profile)&attributes(ext) Mixcloud
+          li: a(href=mixes.youtube.channel)&attributes(ext) YouTube
 
     footer.footer
       p © Hirosson / BACKROLLLIFE

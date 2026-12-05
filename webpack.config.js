@@ -106,6 +106,12 @@ module.exports = {
       .map(function (file) {
         return new HtmlWebpackPlugin({
           template: path.resolve(__dirname, 'src', file),
+          // src/config のデータを pug に渡す
+          templateParameters: {
+            gigs: require('./src/config/gigs'),
+            works: require('./src/config/works'),
+            mixes: require('./src/config/mixes'),
+          },
           filename: file.replace(/\.[^/.]+$/, '') + '.html',
         });
       }),
