@@ -48,9 +48,9 @@ html(lang="ja")
         a.topbar__cta(href="https://ig.me/m/hirosson")&attributes(ext) BOOKING
       nav.topbar__nav(aria-label="セクション")
         a(href="#raw-dance") EP
-        a(href="#tracks") TRACKS
         a(href="#gigs", data-gigs-nav) GIGS
         a(href="#about") ABOUT
+        a(href="#tracks") TRACKS
         a(href="#mixes") MIXES
         a(href="#works") WORKS
         a(href="#contact") CONTACT
@@ -112,15 +112,6 @@ html(lang="ja")
               span.tracks__name Kru
           p.release__meta House / Techno — Label: BACKROLLLIFE
 
-      //- ===== Tracks（自作曲 / SoundCloud） =====
-      section#tracks.section.songs(aria-labelledby="tracks-title")
-        .tracks-head
-          h2#tracks-title.section-title
-            span.wide Tracks
-          a.tracks-head__link(href=mixes.soundcloud.profile)&attributes(ext) SoundCloud ↗
-        .player__frame.player__frame--sc
-          iframe(data-src='https://w.soundcloud.com/player/?url=' + encodeURIComponent(mixes.soundcloud.profile) + '&color=%23d7f23a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false', title="Hirosson tracks on SoundCloud", allow="autoplay", scrolling="no", frameborder="no")
-
       //- ===== 2. Upcoming Gigs =====
       section#gigs.section.gigs(data-gigs, aria-labelledby="gigs-title")
         h2#gigs-title.section-title
@@ -171,6 +162,15 @@ html(lang="ja")
                   b= r.event
                   |  @ #{r.venue}
           a.played__ra(href=about.ra)&attributes(ext) Resident Advisor で全部見る ↗
+
+      //- ===== Tracks（自作曲 / SoundCloud） =====
+      section#tracks.section.songs(aria-labelledby="tracks-title")
+        .tracks-head
+          h2#tracks-title.section-title
+            span.wide Tracks
+          a.tracks-head__link(href=mixes.soundcloud.profile)&attributes(ext) SoundCloud ↗
+        .player__frame.player__frame--sc
+          iframe(data-src='https://w.soundcloud.com/player/?url=' + encodeURIComponent(mixes.soundcloud.profile) + '&color=%23d7f23a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false', title="Hirosson tracks on SoundCloud", allow="autoplay", scrolling="no", frameborder="no")
 
       //- ===== 4. Mixes =====
       section#mixes.section.mixes(aria-labelledby="mixes-title")
