@@ -111,6 +111,7 @@ module.exports = {
             gigs: require('./src/config/gigs'),
             works: require('./src/config/works'),
             mixes: require('./src/config/mixes'),
+            about: require('./src/config/about'),
           },
           filename: file.replace(/\.[^/.]+$/, '') + '.html',
         });

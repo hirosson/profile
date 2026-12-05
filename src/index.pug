@@ -48,6 +48,7 @@ html(lang="ja")
         a.topbar__cta(href="https://ig.me/m/hirosson")&attributes(ext) BOOKING
       nav.topbar__nav(aria-label="セクション")
         a(href="#raw-dance") EP
+        a(href="#tracks") TRACKS
         a(href="#gigs", data-gigs-nav) GIGS
         a(href="#about") ABOUT
         a(href="#mixes") MIXES
@@ -126,6 +127,16 @@ html(lang="ja")
               span Teaser reel
               span(data-sound-state) 音声オフ — ボタンで再生
 
+      //- ===== Tracks（自作曲 / SoundCloud） =====
+      section#tracks.section.songs(aria-labelledby="tracks-title")
+        .tracks-head
+          h2#tracks-title.section-title
+            span.wide Tracks
+          a.tracks-head__link(href=mixes.soundcloud.profile)&attributes(ext) SoundCloud ↗
+        p.section-lead Hirosson の自作曲
+        .player__frame.player__frame--sc
+          iframe(data-src='https://w.soundcloud.com/player/?url=' + encodeURIComponent(mixes.soundcloud.profile) + '&color=%23d7f23a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false', title="Hirosson tracks on SoundCloud", allow="autoplay", scrolling="no", frameborder="no")
+
       //- ===== 2. Upcoming Gigs =====
       section#gigs.section.gigs(data-gigs, aria-labelledby="gigs-title")
         h2#gigs-title.section-title
@@ -153,7 +164,9 @@ html(lang="ja")
         h2#about-title.section-title
           span.wide About
         .about__inner
-          img.about__photo(src="/image/hirosson.jpg", alt="Hirosson", width="200", height="200", loading="lazy")
+          picture
+            source(type="image/webp", srcset="/image/hirosson-profile.webp")
+            img.about__photo(src="/image/hirosson-profile.jpg", alt="Hirosson", width="480", height="480", loading="lazy", decoding="async")
           div
             p.about__name Hirosson
               small  DJ / Producer / Designer — Tokyo
@@ -162,17 +175,28 @@ html(lang="ja")
               each t in ['House', 'Techno', 'UK Garage', 'Dubstep', 'Hip-Hop']
                 li= t
 
+        .played
+          .played__col
+            h3.label Played at
+            ul.played__venues
+              each v in about.playedAt
+                li= v
+          .played__col
+            h3.label Recent
+            ul.played__recent
+              each r in about.recent
+                li
+                  time(datetime=r.date)= r.date.replace(/-/g, '.')
+                  span
+                    b= r.event
+                    |  @ #{r.venue}
+            a.played__ra(href=about.ra)&attributes(ext) Resident Advisor ↗
+
       //- ===== 4. Mixes =====
       section#mixes.section.mixes(aria-labelledby="mixes-title")
         h2#mixes-title.section-title
           span.wide Mixes
         .mixes__grid
-          .player
-            .player__head
-              h3 SoundCloud
-              a(href=mixes.soundcloud.profile)&attributes(ext) Profile ↗
-            .player__frame.player__frame--sc
-              iframe(data-src='https://w.soundcloud.com/player/?url=' + encodeURIComponent(mixes.soundcloud.profile) + '&color=%23d7f23a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false', title="Hirosson on SoundCloud", allow="autoplay", scrolling="no", frameborder="no")
           .player
             .player__head
               h3 Mixcloud
@@ -191,11 +215,14 @@ html(lang="ja")
           each w in works
             li.works-grid__item
               figure
-                img(src=w.src, alt=w.title, width=w.width, height=w.height, loading="lazy", decoding="async")
+                if w.href
+                  a(href=w.href, aria-label=w.title + '（Instagram で見る）')&attributes(ext)
+                    img(src=w.src, alt=w.title, width=w.width, height=w.height, loading="lazy", decoding="async")
+                else
+                  img(src=w.src, alt=w.title, width=w.width, height=w.height, loading="lazy", decoding="async")
                 figcaption= w.title
         .btns
           a.btn(href="https://www.instagram.com/hirosson/")&attributes(ext) More on Instagram ↗
-          a.btn(href="https://www.instagram.com/stories/highlights/18095214664120039/")&attributes(ext) Stories highlight ↗
 
       //- ===== 6. Contact / Links =====
       section#contact.section.contact(aria-labelledby="contact-title")
@@ -208,6 +235,7 @@ html(lang="ja")
           li: a(href=mixes.soundcloud.profile)&attributes(ext) SoundCloud
           li: a(href=mixes.mixcloud.profile)&attributes(ext) Mixcloud
           li: a(href=mixes.youtube.channel)&attributes(ext) YouTube
+          li: a(href=about.ra)&attributes(ext) Resident Advisor
 
     footer.footer
       p © Hirosson / BACKROLLLIFE
