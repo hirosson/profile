@@ -170,27 +170,25 @@ html(lang="ja")
           div
             p.about__name Hirosson
               small  DJ / Producer / Designer — Tokyo
-            p.about__bio 池袋BED出身。2014年からDJとして活動し、EXODUS（clubasia）、Oll Korrect、MANOS などのパーティーや、88 block、ONE shinjuku、青山蜂などのフロアでジャンルを横断してプレイ。TkCk、THE BLANKET SIBERIES のバックDJも務める。2026年から楽曲制作を始め、12月に1st EP『RAW DANCE』を BACKROLLLIFE からリリース。
+            p.about__lead= about.bio.lead
+            each para in about.bio.ja
+              p.about__bio= para
+            each para in about.bio.en
+              p.about__bio.about__bio--en(lang="en")= para
             ul.genres
               each t in ['House', 'Techno', 'UK Garage', 'Dubstep', 'Hip-Hop']
                 li= t
 
         .played
-          .played__col
-            h3.label Played at
-            ul.played__venues
-              each v in about.playedAt
-                li= v
-          .played__col
-            h3.label Recent
-            ul.played__recent
-              each r in about.recent
-                li
-                  time(datetime=r.date)= r.date.replace(/-/g, '.')
-                  span
-                    b= r.event
-                    |  @ #{r.venue}
-            a.played__ra(href=about.ra)&attributes(ext) Resident Advisor ↗
+          h3.label Recent
+          ul.played__recent
+            each r in about.recent
+              li
+                time(datetime=r.date)= r.date.replace(/-/g, '.')
+                span
+                  b= r.event
+                  |  @ #{r.venue}
+          a.played__ra(href=about.ra)&attributes(ext) Resident Advisor ↗
 
       //- ===== 4. Mixes =====
       section#mixes.section.mixes(aria-labelledby="mixes-title")

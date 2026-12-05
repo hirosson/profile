@@ -534,10 +534,23 @@ html
       font-size: 11px
       letter-spacing: .1em
       color: $muted
+  &__lead
+    max-width: 36em
+    font-size: 17px
+    font-weight: 800
+    line-height: 1.7
+    margin-bottom: 14px
   &__bio
     max-width: 40em
     font-size: 15px
     line-height: 1.95
+    margin-bottom: 10px
+    &--en
+      font-size: 13px
+      line-height: 1.75
+      color: $muted
+    &:not(&--en) + &--en
+      margin-top: 18px
 
 .genres
   display: flex
@@ -571,21 +584,10 @@ html
 
 // played at / recent
 .played
-  display: grid
-  gap: 28px
   margin-top: 36px
-  @media (min-width: 640px)
-    grid-template-columns: 1fr 1fr
-    gap: 40px
+  max-width: 640px
   .label
     margin-bottom: 12px
-  &__venues
-    display: flex
-    flex-wrap: wrap
-    gap: 6px 18px
-    li
-      font-weight: 800
-      font-size: 16px
   &__recent
     border-top: 1px solid $line
     li
