@@ -177,8 +177,9 @@ html(lang="ja")
             .player__head
               h3 Mixcloud
               a(href=mixes.mixcloud.profile)&attributes(ext) Profile ↗
-            .player__frame.player__frame--mc
-              iframe(data-src='https://player-widget.mixcloud.com/?hide_cover=1&feed=' + encodeURIComponent(mixes.mixcloud.key), title='Mixcloud: ' + mixes.mixcloud.title, allow="autoplay", frameborder="0")
+            each m in mixes.mixcloud.mixes
+              .player__frame.player__frame--mc
+                iframe(data-src='https://player-widget.mixcloud.com/?hide_cover=1&feed=' + encodeURIComponent(m.key), title='Mixcloud: ' + m.title, allow="autoplay", frameborder="0")
         a.btn.btn--wide(href=mixes.youtube.channel)&attributes(ext) YouTube — Live archives ↗
 
       //- ===== 5. Design Works =====
