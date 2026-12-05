@@ -595,33 +595,33 @@ html
   @media (min-width: 640px)
     width: auto
 
-// works
-.works-grid
+// works (Instagram embeds)
+.ig-grid
   display: grid
-  grid-template-columns: repeat(2, 1fr)
-  gap: 10px
-  align-items: start
+  gap: 16px
   margin-bottom: 20px
-  @media (min-width: 960px)
-    grid-template-columns: repeat(3, 1fr)
-    gap: 16px
+  justify-items: center
+  @media (min-width: 760px)
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    align-items: start
   &__item
-    figure
-      height: 100%
-      display: flex
-      flex-direction: column
-    img
-      width: 100%
-      background: rgba(238, 243, 201, .05)
+    width: 100%
+    max-width: 480px
+  .instagram-media
+    width: 100% !important
+    min-width: 0 !important
+    max-width: 480px !important
+    margin: 0 !important
+    background: rgba(238, 243, 201, .05)
+    border: 1px solid $line
+    border-radius: 4px
     a
       display: block
-      transition: opacity .2s
-      &:hover
-        opacity: .8
-    figcaption
-      margin-top: 6px
-      font-size: 11px
+      padding: 40px 16px
+      text-align: center
+      font-size: 13px
       color: $muted
+      text-decoration: none
 
 // contact
 .btn--primary
