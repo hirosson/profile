@@ -184,7 +184,15 @@ html(lang="ja")
             each m in mixes.mixcloud.mixes
               .player__frame.player__frame--mc
                 iframe(data-src='https://player-widget.mixcloud.com/?hide_cover=1&feed=' + encodeURIComponent(m.key), title='Mixcloud: ' + m.title, allow="autoplay", frameborder="0")
-        a.btn.btn--wide(href=mixes.youtube.channel)&attributes(ext) YouTube — Live archives ↗
+        a.highlight-card(href=mixes.highlights.url)&attributes(ext)
+          .highlight-card__cover(aria-hidden="true")
+            span.highlight-card__year
+              span.wide= mixes.highlights.year
+            span.highlight-card__tag DJ HIGHLIGHTS
+          .highlight-card__body
+            h3.highlight-card__title= mixes.highlights.title
+            p.highlight-card__sub= mixes.highlights.subtitle
+            span.highlight-card__cta Instagram で見る ↗
 
       //- ===== 5. Design Works =====
       section#works.section.works(aria-labelledby="works-title")
