@@ -30,7 +30,6 @@ body
   font-size: 16px
   line-height: 1.7
   -webkit-font-smoothing: antialiased
-  overflow-x: hidden
 
 img, video
   display: block
@@ -84,13 +83,108 @@ a
   html
     scroll-behavior: auto
 
-// ===== top bar =====
-.topbar
+// ===== gig alert bar =====
+.gig-alert
+  background: $lime
+  color: $ink
+  padding-top: env(safe-area-inset-top)
+  &__list
+    display: flex
+    flex-wrap: nowrap
+    overflow-x: auto
+    scrollbar-width: none
+    -webkit-overflow-scrolling: touch
+    &::-webkit-scrollbar
+      display: none
+  // 中央寄せ（はみ出したときは左端から見えるように margin auto で寄せる）
+  li
+    flex: none
+    &:first-child
+      margin-left: auto
+    &:last-child
+      margin-right: auto
+  li + li
+    border-left: 1px solid rgba(18, 18, 13, .22)
+  &__item
+    display: flex
+    align-items: center
+    gap: 8px
+    min-height: 32px
+    padding: 5px 14px
+    text-decoration: none
+    font-size: 12px
+    line-height: 1.3
+    white-space: nowrap
+    @media (min-width: 760px)
+      gap: 10px
+      padding: 6px 20px
+      font-size: 13px
+    &:hover .gig-alert__text, &:focus-visible .gig-alert__text
+      text-decoration: underline
+      text-underline-offset: 3px
+  &__dot
+    flex: none
+    width: 8px
+    height: 8px
+    border-radius: 50%
+    background: $ink
+    animation: gig-pulse 1.8s ease-in-out infinite
+  &__item--tomorrow &__dot
+    background: transparent
+    border: 1.5px solid $ink
+    animation: none
+  &__label
+    @include heavy
+    flex: none
+    font-size: 11px
+    letter-spacing: .08em
+    @media (min-width: 760px)
+      font-size: 12px
+  &__text
+    font-weight: 700
+  &__time
+    flex: none
+    font-weight: 700
+    font-variant-numeric: tabular-nums
+
+@keyframes gig-pulse
+  0%, 100%
+    opacity: 1
+    transform: scale(1)
+  50%
+    opacity: .25
+    transform: scale(.8)
+
+@media (prefers-reduced-motion: reduce)
+  .gig-alert__dot
+    animation: none
+
+// 告知バナーから飛んだギグ行を一瞬ハイライト
+.gig.is-flash
+  animation: gig-flash 2.4s ease-out
+@keyframes gig-flash
+  0%, 30%
+    background: rgba(215, 242, 58, .22)
+    box-shadow: inset 3px 0 0 $lime
+  100%
+    background: transparent
+    box-shadow: inset 3px 0 0 transparent
+
+// ===== sticky stack (alert bar + header) =====
+// 祖先に overflow を付けると position: sticky が効かなくなる（特に iOS Safari）ので
+// body には overflow を付けず、横はみ出し対策は html の overflow-x: clip のみ
+.site-top
   position: sticky
   top: 0
-  z-index: 50
-  padding-top: env(safe-area-inset-top)
-  background: rgba(18, 18, 13, .88)
+  z-index: 60
+
+// 追従分の高さ（JS が --sticky-h を更新）だけ、アンカーの着地位置を下げる
+[id]
+  scroll-margin-top: calc(var(--sticky-h, 96px) + 12px)
+
+// ===== top bar =====
+.topbar
+  background: rgba(18, 18, 13, .9)
   backdrop-filter: blur(8px)
   -webkit-backdrop-filter: blur(8px)
   border-bottom: 1px solid $line
@@ -99,6 +193,7 @@ a
     align-items: center
     justify-content: space-between
     padding: 10px 16px 6px
+    transition: padding .2s
   &__logo
     @include heavy
     font-size: 15px
@@ -118,6 +213,7 @@ a
     gap: 12px
     justify-content: space-between
     padding: 4px 16px 10px
+    transition: padding .2s
     overflow-x: auto
     scrollbar-width: none
     -webkit-overflow-scrolling: touch
@@ -138,6 +234,7 @@ a
     align-items: center
     gap: 32px
     padding: 14px 32px
+    transition: padding .2s
     &__row
       display: contents
     &__nav
@@ -149,8 +246,20 @@ a
     &__cta
       order: 2
 
-html
-  scroll-padding-top: 96px
+// アラートがないときはヘッダーがノッチ分の余白を持つ
+.gig-alert[hidden] + .topbar
+  padding-top: env(safe-area-inset-top)
+
+// スクロールしたらヘッダーを少し詰める
+.site-top.is-scrolled
+  .topbar__row
+    padding: 6px 16px 2px
+  .topbar__nav
+    padding-bottom: 6px
+  @media (min-width: 960px)
+    .topbar
+      padding-top: 8px
+      padding-bottom: 8px
 
 // ===== shared =====
 .kicker, .label
