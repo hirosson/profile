@@ -42,6 +42,10 @@ html(lang="ja")
     - var dow = function (d) { var p = d.split('-'); return days[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()]; }
     - var md = function (d) { var p = d.split('-'); return p[1] + '.' + p[2]; }
 
+    //- 当日・翌日のギグ告知（JS が src/config/gigs.js から日本時間で判定して表示）
+    aside.gig-alert(data-gig-alert, hidden, aria-label="ギグのお知らせ")
+      ul.gig-alert__list(data-gig-alert-list)
+
     header.topbar
       .topbar__row
         a.topbar__logo(href="#top") HIROSSON
@@ -117,8 +121,8 @@ html(lang="ja")
         h2#gigs-title.section-title
           span.wide Upcoming Gigs
         ol.gig-list
-          each g in gigs
-            li.gig(data-date=g.date)
+          each g, i in gigs
+            li.gig(id='gig-' + i, data-date=g.date, data-index=i)
               time.gig__date(datetime=g.date)
                 span.gig__md= md(g.date)
                 span.gig__dow= dow(g.date)

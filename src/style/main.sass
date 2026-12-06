@@ -84,6 +84,86 @@ a
   html
     scroll-behavior: auto
 
+// ===== gig alert bar =====
+.gig-alert
+  background: $lime
+  color: $ink
+  padding-top: env(safe-area-inset-top)
+  &__list
+    display: flex
+    flex-direction: column
+    @media (min-width: 760px)
+      flex-direction: row
+      flex-wrap: wrap
+      justify-content: center
+      column-gap: 28px
+  li + li
+    border-top: 1px solid rgba(18, 18, 13, .18)
+    @media (min-width: 760px)
+      border-top: 0
+  &__item
+    display: flex
+    align-items: center
+    gap: 10px
+    min-height: 36px
+    padding: 6px 16px
+    text-decoration: none
+    font-size: 13px
+    line-height: 1.3
+    white-space: nowrap
+    overflow: hidden
+    &:hover .gig-alert__text, &:focus-visible .gig-alert__text
+      text-decoration: underline
+      text-underline-offset: 3px
+  &__dot
+    flex: none
+    width: 8px
+    height: 8px
+    border-radius: 50%
+    background: $ink
+    animation: gig-pulse 1.8s ease-in-out infinite
+  &__item--tomorrow &__dot
+    background: transparent
+    border: 1.5px solid $ink
+    animation: none
+  &__label
+    @include heavy
+    flex: none
+    font-size: 12px
+    letter-spacing: .08em
+  &__text
+    font-weight: 700
+    overflow: hidden
+    text-overflow: ellipsis
+    min-width: 0
+  &__time
+    flex: none
+    font-weight: 700
+    font-variant-numeric: tabular-nums
+
+@keyframes gig-pulse
+  0%, 100%
+    opacity: 1
+    transform: scale(1)
+  50%
+    opacity: .25
+    transform: scale(.8)
+
+@media (prefers-reduced-motion: reduce)
+  .gig-alert__dot
+    animation: none
+
+// 告知バナーから飛んだギグ行を一瞬ハイライト
+.gig.is-flash
+  animation: gig-flash 2.4s ease-out
+@keyframes gig-flash
+  0%, 30%
+    background: rgba(215, 242, 58, .22)
+    box-shadow: inset 3px 0 0 $lime
+  100%
+    background: transparent
+    box-shadow: inset 3px 0 0 transparent
+
 // ===== top bar =====
 .topbar
   position: sticky
