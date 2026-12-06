@@ -4,7 +4,7 @@
 // time / url / note は任意（入れれば表示される）。
 
 module.exports = [
-  { date: '2026-12-08', event: 'OATH', venue: 'Oath (Shibuya)', time: '21:00 – 6:00' },
+  { date: '2026-12-08', event: 'OATH', venue: 'Oath (Shibuya)' },
   { date: '2026-12-16', event: 'EXODUS', venue: 'clubasia (Shibuya)' },
   { date: '2026-12-18', event: 'DGDW', venue: 'Ruby Room' },
   { date: '2026-12-19', event: 'ONE shinjuku 2nd ANNIVERSARY PARTY', venue: 'ONE shinjuku' },
