@@ -12,6 +12,6 @@ module.exports = [
   { date: '2026-12-23', event: '吸葉火', venue: 'ONE shinjuku', note: 'NIGHT' },
   { date: '2026-12-25', event: '道端野戦', venue: 'ONE shinjuku' },
   { date: '2026-12-27', event: '邂逅 vol.5', venue: 'club SONIC mito', note: 'THE BLANKET SIBERIES Exhibition Set' },
-  { date: '2026-12-29', event: 'BOSS', venue: 'Under bar' },
-  { date: '2026-12-29', event: '下北 Cream', venue: '下北沢 Cream' },
+  { date: '2026-12-29', event: 'TBA', venue: '下北沢 Cream', note: 'DAY' },
+  { date: '2026-12-29', event: 'BOSS', venue: 'Under bar', note: 'NIGHT' },
 ];
