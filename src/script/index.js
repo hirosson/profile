@@ -250,7 +250,31 @@ function initLazyFrames() {
   for (var j = 0; j < frames.length; j++) io.observe(frames[j]);
 }
 
+// ===== 追従ヘッダー（アラート＋ヘッダー） =====
+function initStickyTop() {
+  var top = document.querySelector('[data-site-top]');
+  if (!top) return;
+  var root = document.documentElement;
+  function measure() {
+    root.style.setProperty('--sticky-h', top.offsetHeight + 'px');
+  }
+  var scrolled = false;
+  function onScroll() {
+    var s = (window.pageYOffset || root.scrollTop) > 24;
+    if (s === scrolled) return;
+    scrolled = s;
+    top.classList.toggle('is-scrolled', s);
+    setTimeout(measure, 250);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', measure);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(top);
+  onScroll();
+  measure();
+}
+
 initRelease();
 initGigs();
 initGigAlert();
+initStickyTop();
 initLazyFrames();
