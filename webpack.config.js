@@ -80,10 +80,6 @@ module.exports = {
             options: {
               // dart-sass を優先
               implementation: require('sass'),
-              sassOptions: {
-                // fibers を使わない場合は以下で false を指定
-                fiber: require('fibers'),
-              },
               //  production モードでなければソースマップを有効に
               sourceMap: enabledSourceMap,
             },
@@ -114,6 +110,9 @@ module.exports = {
             about: require('./src/config/about'),
           },
           filename: file.replace(/\.[^/.]+$/, '') + '.html',
+          // html-webpack-plugin v4 と同じく </body> 直前に通常の <script> で出力
+          inject: 'body',
+          scriptLoading: 'blocking',
         });
       }),
     new MiniCssExtractPlugin({
