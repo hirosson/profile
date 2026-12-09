@@ -119,6 +119,8 @@ function initGigs() {
     items[i].hidden = !upcoming;
     if (upcoming) visible++;
   }
+  var count = section.querySelector('[data-gig-count]');
+  if (count) count.textContent = visible + (visible === 1 ? ' GIG' : ' GIGS');
   if (!visible) {
     section.hidden = true;
     var nav = document.querySelector('[data-gigs-nav]');

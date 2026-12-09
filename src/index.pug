@@ -122,23 +122,28 @@ html(lang="ja")
       section#gigs.section.gigs(data-gigs, aria-labelledby="gigs-title")
         h2#gigs-title.section-title
           span.wide Upcoming Gigs
-        ol.gig-list
-          each g, i in gigs
-            li.gig(id='gig-' + i, data-date=g.date, data-index=i)
-              time.gig__date(datetime=g.date)
-                span.gig__md= md(g.date)
-                span.gig__dow= dow(g.date)
-              .gig__body
-                p.gig__event
-                  if g.url
-                    a(href=g.url)&attributes(ext)= g.event
-                  else
-                    = g.event
-                  if g.note
-                    span.gig__note= g.note
-                p.gig__venue= g.venue
-                if g.time
-                  p.gig__time= g.time
+        //- 実験: ゲームのメニュー風ウィンドウ（materia-ui は使わず sass で自作。原作アセット・フォント不使用）
+        .menu-window
+          p.menu-window__bar(aria-hidden="true")
+            span SELECT GIG
+            span.menu-window__count(data-gig-count)= gigs.length + ' GIGS'
+          ol.gig-list
+            each g, i in gigs
+              li.gig(id='gig-' + i, data-date=g.date, data-index=i)
+                time.gig__date(datetime=g.date)
+                  span.gig__md= md(g.date)
+                  span.gig__dow= dow(g.date)
+                .gig__body
+                  p.gig__event
+                    if g.url
+                      a(href=g.url)&attributes(ext)= g.event
+                    else
+                      = g.event
+                    if g.note
+                      span.gig__note= g.note
+                  p.gig__venue= g.venue
+                  if g.time
+                    p.gig__time= g.time
 
       //- ===== 3. About =====
       section#about.section.about(aria-labelledby="about-title")

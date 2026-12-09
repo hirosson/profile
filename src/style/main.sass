@@ -862,3 +862,102 @@ a
   font-size: 12px
   color: $muted
   border-top: 1px solid $line
+
+// ===== 実験: Upcoming Gigs をゲームのメニュー風ウィンドウに =====
+// materia-ui（FF7 風 UI ライブラリ）の「ベベル枠＋4隅グラデ＋カーソル」という“構造”だけ参考にし、
+// コード・フォント・スプライト・効果音は一切使わず、RAW DANCE の配色で自作。
+$win-tl: #2b3311   // 左上: ライム寄りのオリーブ
+$win-tr: #171a0c
+$win-bl: #12140a
+$win-br: #262d0e
+
+.menu-window
+  position: relative
+  border: 2px solid $cream
+  border-radius: 10px
+  padding: 6px 12px 4px 26px
+  background: linear-gradient(to bottom, rgba($win-bl, 0), rgba($win-bl, .9)), linear-gradient(to right, $win-tl, $win-tr)
+  // 外側の黒いキーライン → 金属っぽい二重フチ → 内側の落ち影
+  box-shadow: 0 0 0 1px #000, 0 0 0 3px rgba($cream, .28), 0 0 0 4px #000, inset 0 0 0 1px #000, inset 0 0 0 2px rgba($lime, .35), inset 0 10px 24px rgba(#000, .35), 0 14px 32px rgba(#000, .55)
+  @media (min-width: 640px)
+    padding: 10px 28px 8px 44px
+  &::after
+    // 右下だけ少し明るく（4隅グラデの4つ目）
+    content: ''
+    position: absolute
+    inset: 0
+    border-radius: 8px
+    background: radial-gradient(120% 80% at 100% 100%, rgba($win-br, .9), transparent 60%)
+    pointer-events: none
+  > *
+    position: relative
+    z-index: 1
+  &__bar
+    @include heavy
+    display: flex
+    justify-content: space-between
+    gap: 12px
+    margin: 4px 0 6px -14px
+    padding-bottom: 8px
+    font-size: 11px
+    letter-spacing: .16em
+    color: $lime
+    border-bottom: 2px solid rgba($cream, .22)
+    @media (min-width: 640px)
+      margin-left: -16px
+      font-size: 12px
+  &__count
+    color: $muted
+  .gig-list
+    border-top: 0
+  .gig
+    position: relative
+    padding: 12px 0
+    border-bottom: 1px dashed rgba($cream, .16)
+    border-radius: 4px
+    transition: background .15s
+    &:last-child
+      border-bottom: 0
+    @media (min-width: 640px)
+      padding: 16px 0
+    // メニューカーソル（ライムの三角。手袋スプライトは使わない）
+    &::before
+      content: ''
+      position: absolute
+      left: -20px
+      top: 17px
+      width: 12px
+      height: 14px
+      background: $lime
+      clip-path: polygon(0 0, 100% 50%, 0 100%)
+      filter: drop-shadow(1px 1px 0 #000)
+      opacity: 0
+      @media (min-width: 640px)
+        left: -30px
+        top: 24px
+        width: 14px
+        height: 16px
+    // 既定では「次のギグ」（最初の表示行）にカーソルを置く
+    &:not([hidden])::before
+      opacity: 1
+      animation: menu-cursor .9s steps(2, jump-none) infinite alternate
+    &:not([hidden]) ~ .gig::before
+      opacity: 0
+    &:hover, &:focus-within
+      background: rgba($lime, .06)
+  // ホバー中は次のギグのカーソルを消して、ホバー行に移す
+  .gig-list:hover .gig::before
+    opacity: 0
+  .gig-list .gig:hover::before, .gig-list .gig:focus-within::before
+    opacity: 1
+    animation: menu-cursor .9s steps(2, jump-none) infinite alternate
+
+@keyframes menu-cursor
+  from
+    transform: translateX(-3px)
+  to
+    transform: translateX(0)
+
+@media (prefers-reduced-motion: reduce)
+  .menu-window .gig::before
+    animation: none !important
