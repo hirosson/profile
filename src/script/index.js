@@ -57,42 +57,46 @@ function initRelease() {
 
   var stores = root.querySelector('[data-stores]');
   var storesNote = root.querySelector('[data-stores-note]');
-  var early = root.querySelectorAll('[data-early]');
+  var early = root.querySelector('[data-early]');
   if (release.presave) {
     storeLinks(root.querySelector('[data-presave]'), [{ name: 'Pre-save', url: release.presave }]);
   }
 
-  // phase: pre（12/25 まで）→ early（Bandcamp 先行）→ all（各ストア配信）
+  // phase: pre（12/25 まで）→ early（Bandcamp 先行。カウントダウンは継続）→ all（1/1〜 各ストア配信 = OUT NOW）
   var phase;
   function setPhase(next) {
     if (next === phase) return;
     phase = next;
-    var out = phase !== 'pre';
     var all = phase === 'all';
-    pre.hidden = out;
-    post.hidden = !out;
-    root.classList.toggle('is-out', out);
-    storeLinks(
-      stores,
-      release.stores.filter(function (s) {
-        return all || s.early;
-      })
-    );
-    for (var i = 0; i < early.length; i++) early[i].hidden = all;
-    // 各ストア配信後、ストアURLが1つでもあればボタンを出し、説明文は隠す
-    storesNote.hidden = !all || !stores.hidden;
+    pre.hidden = all;
+    post.hidden = !all;
+    root.classList.toggle('is-out', all);
+    early.hidden = phase !== 'early';
+    if (phase === 'early') {
+      storeLinks(
+        root.querySelector('[data-early-stores]'),
+        release.stores.filter(function (s) {
+          return s.early;
+        })
+      );
+    }
+    if (all) {
+      storeLinks(stores, release.stores);
+      // ストアURLが1つでもあればボタンを出し、説明文は隠す
+      storesNote.hidden = !stores.hidden;
+    }
   }
 
   var timer;
   function tick() {
     var t = now();
-    var diff = RELEASE_AT - t;
+    var diff = STORES_AT - t;
     if (diff <= 0) {
-      setPhase(t >= STORES_AT ? 'all' : 'early');
-      if (phase === 'all') clearInterval(timer);
+      setPhase('all');
+      clearInterval(timer);
       return;
     }
-    setPhase('pre');
+    setPhase(t >= RELEASE_AT ? 'early' : 'pre');
     var sec = Math.floor(diff / 1000);
     el.d.textContent = pad(Math.floor(sec / 86400));
     el.h.textContent = pad(Math.floor((sec % 86400) / 3600));
