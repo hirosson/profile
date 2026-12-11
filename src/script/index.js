@@ -3,6 +3,7 @@ import release from '../config/release';
 import gigs from '../config/gigs';
 
 var RELEASE_AT = new Date(release.releaseAt).getTime();
+var STORES_AT = new Date(release.storesAt).getTime();
 
 // テスト用: ?now=2026-12-16T20:00 で現在時刻を上書きできる（タイムゾーン省略時は日本時間）
 function getOffset() {
@@ -55,23 +56,47 @@ function initRelease() {
   };
 
   var stores = root.querySelector('[data-stores]');
-  storeLinks(stores, release.stores);
-  // ストアURLが1つでもあればボタンを出し、説明文は隠す
-  root.querySelector('[data-stores-note]').hidden = !stores.hidden;
+  var storesNote = root.querySelector('[data-stores-note]');
+  var early = root.querySelector('[data-early]');
   if (release.presave) {
     storeLinks(root.querySelector('[data-presave]'), [{ name: 'Pre-save', url: release.presave }]);
   }
 
+  // phase: pre（12/25 まで）→ early（Bandcamp 先行。カウントダウンは継続）→ all（1/1〜 各ストア配信 = OUT NOW）
+  var phase;
+  function setPhase(next) {
+    if (next === phase) return;
+    phase = next;
+    var all = phase === 'all';
+    pre.hidden = all;
+    post.hidden = !all;
+    root.classList.toggle('is-out', all);
+    early.hidden = phase !== 'early';
+    if (phase === 'early') {
+      storeLinks(
+        root.querySelector('[data-early-stores]'),
+        release.stores.filter(function (s) {
+          return s.early;
+        })
+      );
+    }
+    if (all) {
+      storeLinks(stores, release.stores);
+      // ストアURLが1つでもあればボタンを出し、説明文は隠す
+      storesNote.hidden = !stores.hidden;
+    }
+  }
+
   var timer;
   function tick() {
-    var diff = RELEASE_AT - now();
+    var t = now();
+    var diff = STORES_AT - t;
     if (diff <= 0) {
-      pre.hidden = true;
-      post.hidden = false;
-      root.classList.add('is-out');
+      setPhase('all');
       clearInterval(timer);
       return;
     }
+    setPhase(t >= RELEASE_AT ? 'early' : 'pre');
     var sec = Math.floor(diff / 1000);
     el.d.textContent = pad(Math.floor(sec / 86400));
     el.h.textContent = pad(Math.floor((sec % 86400) / 3600));
@@ -79,7 +104,7 @@ function initRelease() {
     el.s.textContent = pad(sec % 60);
   }
   tick();
-  timer = setInterval(tick, 1000);
+  if (phase !== 'all') timer = setInterval(tick, 1000);
 }
 
 // ===== 日付まわり（すべて日本時間） =====
