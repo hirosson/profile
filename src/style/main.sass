@@ -346,13 +346,9 @@ a
     color: $cream
   &__date
     display: flex
-    flex-direction: column
-    gap: 4px
-  &__date-row
-    display: flex
     flex-wrap: wrap
     align-items: baseline
-    gap: 0 12px
+    gap: 4px 12px
     time
       @include heavy
       font-size: clamp(26px, 7.4vw, 40px)
@@ -362,7 +358,9 @@ a
     font-size: 12px
     letter-spacing: .14em
     color: $muted
+    width: 100%
   &__date-sub
+    width: 100%
     font-size: 12px
     letter-spacing: .08em
     text-transform: uppercase
