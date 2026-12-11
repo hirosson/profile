@@ -1,6 +1,6 @@
 - var siteUrl = 'https://hirosson.netlify.app/'
-- var ogTitle = 'Hirosson – RAW DANCE (1st EP) 2026.12.25'
-- var ogDesc = 'Hirosson 1st EP「RAW DANCE」2026.12.25 Out on all streaming platforms. 01 Talk, talk, talk / 02 Think Co-Prod.NPACHI / 03 Kru. BACKROLLLIFE'
+- var ogTitle = 'Hirosson – RAW DANCE (1st EP) 12.25 Bandcamp / 1.1 All Stores'
+- var ogDesc = 'Hirosson 1st EP「RAW DANCE」2026.12.25 Bandcamp 先行配信 / 2027.1.1 各ストアで配信。01 Talk, talk, talk / 02 Think Co-Prod.NPACHI / 03 Kru. BACKROLLLIFE'
 - var ext = { target: '_blank', rel: 'noopener noreferrer' }
 doctype html
 html(lang="ja")
@@ -69,15 +69,19 @@ html(lang="ja")
           h1#release-title.release__title
             span.wide RAW
             span.wide DANCE
-          p.release__date
+          .release__date
             span.release__date-label Release
-            time(datetime="2026-12-25") 2026.12.25
-            span.release__date-sub Streaming & Download / BACKROLLLIFE
+            p.release__date-row
+              time(datetime="2026-12-25") 2026.12.25
+              span.release__date-sub Bandcamp 先行
+            p.release__date-row
+              time(datetime="2027-01-01") 2027.01.01
+              span.release__date-sub All Stores / Streaming & Download
 
-        //- before release: countdown / after release: OUT NOW + store buttons
+        //- before 12/25: countdown / 12/25〜: OUT NOW (Bandcamp 先行) / 1/1〜: OUT NOW + store buttons
         .status
           .status__pre(data-pre)
-            p.status__label Release in
+            p.status__label Bandcamp release in
             .countdown(data-countdown, aria-live="off")
               .countdown__unit
                 span.countdown__num(data-d) --
@@ -93,8 +97,10 @@ html(lang="ja")
                 span.countdown__cap SEC
             .stores(data-presave hidden)
           .status__post(data-post hidden)
+            p.status__label(data-early) Bandcamp 先行配信
             p.status__out
               span.wide OUT NOW
+            p.status__note(data-early) Spotify / Apple Music / YouTube Music / Amazon Music / iTunes ほか各ストアでは 2027.01.01 配信
             p.status__note(data-stores-note) Spotify / Apple Music / YouTube Music / Amazon Music / iTunes ほか各配信サービスで配信中
             .stores(data-stores)
 
