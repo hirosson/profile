@@ -58,6 +58,7 @@ function initRelease() {
   var stores = root.querySelector('[data-stores]');
   var storesNote = root.querySelector('[data-stores-note]');
   var early = root.querySelector('[data-early]');
+  var dateNote = root.querySelector('[data-date-note]');
   if (release.presave) {
     storeLinks(root.querySelector('[data-presave]'), [{ name: 'Pre-save', url: release.presave }]);
   }
@@ -72,6 +73,8 @@ function initRelease() {
     post.hidden = !all;
     root.classList.toggle('is-out', all);
     early.hidden = phase !== 'early';
+    // 1/1 配信後は「配信日は変更になる可能性」の注記を消す
+    if (dateNote) dateNote.hidden = all;
     if (phase === 'early') {
       storeLinks(
         root.querySelector('[data-early-stores]'),

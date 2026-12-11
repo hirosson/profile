@@ -73,7 +73,8 @@ html(lang="ja")
             span.release__date-label Release
             time(datetime="2027-01-01") 2027.01.01
             span.release__date-sub All Stores / Streaming & Download
-            span.release__date-sub 2026.12.25 Bandcamp 先行
+            span.release__date-sub.release__date-sub--early 2026.12.25 先行配信（Bandcamp）
+            small.release__date-note(data-date-note) ※配信日は変更になる可能性があります
 
         //- 〜1/1: countdown（12/25〜 は Bandcamp 先行配信中の表示を追加）/ 1/1〜: OUT NOW + store buttons
         .status
@@ -95,7 +96,7 @@ html(lang="ja")
             .status__early(data-early hidden)
               p.status__note
                 span.status__dot(aria-hidden="true")
-                | BANDCAMP で先行配信中
+                | 先行配信中（Bandcamp）
               .stores(data-early-stores hidden)
             .stores(data-presave hidden)
           .status__post(data-post hidden)
