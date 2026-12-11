@@ -58,24 +58,30 @@ function initRelease() {
   var stores = root.querySelector('[data-stores]');
   var storesNote = root.querySelector('[data-stores-note]');
   var early = root.querySelector('[data-early]');
-  var dateEarly = root.querySelector('[data-date-early]');
-  var dateAll = root.querySelector('[data-date-all]');
+  var countLabel = root.querySelector('[data-count-label]');
+  var datePre = root.querySelector('[data-date-pre]');
+  var dateEp = root.querySelector('[data-date-ep]');
+  var dateNote = root.querySelector('[data-date-note]');
   if (release.presave) {
     storeLinks(root.querySelector('[data-presave]'), [{ name: 'Pre-save', url: release.presave }]);
   }
 
-  // phase: pre（〜12/24 = 12/25 先行配信までのカウントダウン）→ early（12/25〜 Talk, talk, talk を Bandcamp で先行配信）→ all（1/1〜 EP を各ストアで配信 = OUT NOW）
+  // phase: pre（〜12/24 = 12/25 先行配信までのカウントダウン）
+  //   → early（12/25〜 EP リリース 1/1 までのカウントダウン + Talk, talk, talk を Bandcamp で先行配信中）
+  //   → all（1/1〜 EP を各ストアで配信 = OUT NOW）
   var phase;
   function setPhase(next) {
     if (next === phase) return;
     phase = next;
     var all = phase === 'all';
-    pre.hidden = phase !== 'pre';
-    early.hidden = phase !== 'early';
+    pre.hidden = all;
     post.hidden = !all;
-    dateEarly.hidden = all;
-    dateAll.hidden = !all;
-    root.classList.toggle('is-out', phase !== 'pre');
+    early.hidden = phase !== 'early';
+    datePre.hidden = phase !== 'pre';
+    dateEp.hidden = phase === 'pre';
+    dateNote.hidden = all;
+    countLabel.textContent = phase === 'pre' ? 'Pre-release in' : 'EP release in';
+    root.classList.toggle('is-out', all);
     if (phase === 'early') {
       storeLinks(
         root.querySelector('[data-early-stores]'),
@@ -101,12 +107,9 @@ function initRelease() {
       clearInterval(timer);
       return;
     }
-    if (t >= RELEASE_AT) {
-      setPhase('early');
-      return;
-    }
-    setPhase('pre');
-    var sec = Math.floor((RELEASE_AT - t) / 1000);
+    setPhase(t >= RELEASE_AT ? 'early' : 'pre');
+    var target = phase === 'pre' ? RELEASE_AT : STORES_AT;
+    var sec = Math.floor((target - t) / 1000);
     el.d.textContent = pad(Math.floor(sec / 86400));
     el.h.textContent = pad(Math.floor((sec % 86400) / 3600));
     el.m.textContent = pad(Math.floor((sec % 3600) / 60));

@@ -357,6 +357,7 @@ a
     @include heavy
     font-size: 12px
     letter-spacing: .14em
+    line-height: 1.5
     color: $muted
     width: 100%
   &__date-sub
@@ -365,17 +366,6 @@ a
     letter-spacing: .08em
     text-transform: uppercase
     color: $muted
-  &__date-sub--plain
-    text-transform: none
-  &__date-label--plain
-    font-family: inherit
-    font-weight: 700
-    font-stretch: normal
-    font-variation-settings: normal
-    font-size: 13px
-    letter-spacing: .04em
-    text-transform: none
-    color: $cream
   &__date-note
     width: 100%
     margin-top: 2px
@@ -420,20 +410,15 @@ a
     font-size: 13px
     font-weight: 700
     letter-spacing: .04em
-  &__on
-    @include heavy
-    font-size: clamp(18px, 5.4vw, 28px)
-    letter-spacing: .04em
-    margin: -6px 0 4px
-    span
-      display: block
-  &__sub
-    margin-top: 12px
-    padding-top: 10px
+  &__early
+    margin-top: 14px
+    padding-top: 12px
     border-top: 1px solid rgba(0, 0, 0, .2)
-    font-size: 12px
-    font-weight: 700
-    letter-spacing: .04em
+  &__bc
+    @include heavy
+    font-size: 13px
+    letter-spacing: .06em
+    line-height: 1.45
   .stores
     margin-top: 14px
     display: grid
