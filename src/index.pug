@@ -1,6 +1,6 @@
 - var siteUrl = 'https://hirosson.netlify.app/'
-- var ogTitle = 'Hirosson – RAW DANCE (1st EP) 12.25 Bandcamp / 01.01 All Stores'
-- var ogDesc = 'Hirosson 1st EP「RAW DANCE」2026.12.25 Bandcamp 先行配信 / 2027.01.01 各ストアで配信（Streaming & Download）。01 Talk, talk, talk / 02 Think Co-Prod.NPACHI / 03 Kru. BACKROLLLIFE'
+- var ogTitle = 'Hirosson – RAW DANCE (1st EP) 12.25 Talk, talk, talk 先行配信（Bandcamp）/ 1.1 EP 各ストアで配信'
+- var ogDesc = 'Hirosson 1st EP「RAW DANCE」2026.12.25「Talk, talk, talk」Bandcamp で先行配信 / 2027.01.01 EP 全3曲を Bandcamp・各ストアで配信。01 Talk, talk, talk / 02 Think Co-Prod.NPACHI / 03 Kru. BACKROLLLIFE'
 - var ext = { target: '_blank', rel: 'noopener noreferrer' }
 doctype html
 html(lang="ja")
@@ -33,7 +33,7 @@ html(lang="ja")
     link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap")
     link(rel="preload", as="image", href="/image/raw-dance-jacket-720.webp", type="image/webp")
     script(type="application/ld+json").
-      {"@context":"https://schema.org","@type":"MusicAlbum","name":"RAW DANCE","albumProductionType":"https://schema.org/StudioAlbum","albumReleaseType":"https://schema.org/EPRelease","byArtist":{"@type":"MusicGroup","name":"Hirosson"},"datePublished":"2026-12-25","recordLabel":{"@type":"Organization","name":"BACKROLLLIFE"},"image":"https://hirosson.netlify.app/image/raw-dance-jacket.jpg","numTracks":3,"track":[{"@type":"MusicRecording","position":1,"name":"Talk, talk, talk"},{"@type":"MusicRecording","position":2,"name":"Think Co-Prod.NPACHI"},{"@type":"MusicRecording","position":3,"name":"Kru"}]}
+      {"@context":"https://schema.org","@type":"MusicAlbum","name":"RAW DANCE","albumProductionType":"https://schema.org/StudioAlbum","albumReleaseType":"https://schema.org/EPRelease","byArtist":{"@type":"MusicGroup","name":"Hirosson"},"datePublished":"2027-01-01","recordLabel":{"@type":"Organization","name":"BACKROLLLIFE"},"image":"https://hirosson.netlify.app/image/raw-dance-jacket.jpg","numTracks":3,"track":[{"@type":"MusicRecording","position":1,"name":"Talk, talk, talk"},{"@type":"MusicRecording","position":2,"name":"Think Co-Prod.NPACHI"},{"@type":"MusicRecording","position":3,"name":"Kru"}]}
 
   body
     .grain(aria-hidden="true")
@@ -69,22 +69,22 @@ html(lang="ja")
           h1#release-title.release__title
             span.wide RAW
             span.wide DANCE
-          //- 〜12/31: 12.25 Bandcamp 先行を大きく / 1/1〜: 2027.01.01 各ストア配信を大きく（JS で切替）
+          //- 〜12/31: 12.25 Talk, talk, talk 先行配信（Bandcamp）を大きく / 1/1〜: 2027.01.01 EP 各ストア配信を大きく（JS で切替）
           p.release__date(data-date-early)
-            span.release__date-label Bandcamp 先行配信
+            span.release__date-label.release__date-label--plain 先行配信 Talk, talk, talk（Bandcamp）
             time(datetime="2026-12-25") 2026.12.25
-            span.release__date-sub 2027.01.01 各ストアで配信（All Stores / Streaming & Download）
+            span.release__date-sub.release__date-sub--plain 2027.01.01 EP 各ストアで配信
             small.release__date-note ※配信日は変更になる可能性があります
           p.release__date(data-date-all hidden)
             span.release__date-label Release
             time(datetime="2027-01-01") 2027.01.01
             span.release__date-sub All Stores / Streaming & Download
-            span.release__date-sub.release__date-sub--plain 2026.12.25 先行配信（Bandcamp）
+            span.release__date-sub.release__date-sub--plain 2026.12.25 Talk, talk, talk 先行配信（Bandcamp）
 
-        //- 〜12/24: 12/25 までのカウントダウン / 12/25〜12/31: OUT NOW on Bandcamp / 1/1〜: OUT NOW + 全ストア
+        //- 〜12/24: 12/25 先行配信までのカウントダウン / 12/25〜12/31: OUT NOW『Talk, talk, talk』ON BANDCAMP / 1/1〜: EP OUT NOW + 全ストア
         .status
           .status__pre(data-pre)
-            p.status__label Release in
+            p.status__label 先行配信まで
             .countdown(data-countdown, aria-live="off")
               .countdown__unit
                 span.countdown__num(data-d) --
@@ -102,9 +102,11 @@ html(lang="ja")
           .status__early(data-early hidden)
             p.status__out
               span.wide OUT NOW
-            p.status__on on Bandcamp
+            p.status__on
+              span 『Talk, talk, talk』
+              span ON BANDCAMP
             .stores(data-early-stores hidden)
-            p.status__sub 2027.01.01 各ストアで配信
+            p.status__sub EP RAW DANCE 2027.01.01 各ストアで配信
           .status__post(data-post hidden)
             p.status__out
               span.wide OUT NOW

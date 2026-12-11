@@ -64,7 +64,7 @@ function initRelease() {
     storeLinks(root.querySelector('[data-presave]'), [{ name: 'Pre-save', url: release.presave }]);
   }
 
-  // phase: pre（〜12/24 = 12/25 までのカウントダウン）→ early（12/25〜 OUT NOW on Bandcamp）→ all（1/1〜 各ストア配信 = OUT NOW）
+  // phase: pre（〜12/24 = 12/25 先行配信までのカウントダウン）→ early（12/25〜 Talk, talk, talk を Bandcamp で先行配信）→ all（1/1〜 EP を各ストアで配信 = OUT NOW）
   var phase;
   function setPhase(next) {
     if (next === phase) return;
@@ -86,8 +86,10 @@ function initRelease() {
     }
     if (all) {
       storeLinks(stores, release.stores);
-      // ストアURLが1つでもあればボタンを出し、説明文は隠す
-      storesNote.hidden = !stores.hidden;
+      // Bandcamp 以外のストアURLが1つでもあれば説明文は隠す（Bandcamp だけのうちは説明文も出す）
+      storesNote.hidden = release.stores.some(function (s) {
+        return s.url && !s.early;
+      });
     }
   }
 
