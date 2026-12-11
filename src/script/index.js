@@ -58,23 +58,24 @@ function initRelease() {
   var stores = root.querySelector('[data-stores]');
   var storesNote = root.querySelector('[data-stores-note]');
   var early = root.querySelector('[data-early]');
-  var dateNote = root.querySelector('[data-date-note]');
+  var dateEarly = root.querySelector('[data-date-early]');
+  var dateAll = root.querySelector('[data-date-all]');
   if (release.presave) {
     storeLinks(root.querySelector('[data-presave]'), [{ name: 'Pre-save', url: release.presave }]);
   }
 
-  // phase: pre（12/25 まで）→ early（Bandcamp 先行。カウントダウンは継続）→ all（1/1〜 各ストア配信 = OUT NOW）
+  // phase: pre（〜12/24 = 12/25 までのカウントダウン）→ early（12/25〜 OUT NOW on Bandcamp）→ all（1/1〜 各ストア配信 = OUT NOW）
   var phase;
   function setPhase(next) {
     if (next === phase) return;
     phase = next;
     var all = phase === 'all';
-    pre.hidden = all;
-    post.hidden = !all;
-    root.classList.toggle('is-out', all);
+    pre.hidden = phase !== 'pre';
     early.hidden = phase !== 'early';
-    // 1/1 配信後は「配信日は変更になる可能性」の注記を消す
-    if (dateNote) dateNote.hidden = all;
+    post.hidden = !all;
+    dateEarly.hidden = all;
+    dateAll.hidden = !all;
+    root.classList.toggle('is-out', phase !== 'pre');
     if (phase === 'early') {
       storeLinks(
         root.querySelector('[data-early-stores]'),
@@ -93,14 +94,17 @@ function initRelease() {
   var timer;
   function tick() {
     var t = now();
-    var diff = STORES_AT - t;
-    if (diff <= 0) {
+    if (t >= STORES_AT) {
       setPhase('all');
       clearInterval(timer);
       return;
     }
-    setPhase(t >= RELEASE_AT ? 'early' : 'pre');
-    var sec = Math.floor(diff / 1000);
+    if (t >= RELEASE_AT) {
+      setPhase('early');
+      return;
+    }
+    setPhase('pre');
+    var sec = Math.floor((RELEASE_AT - t) / 1000);
     el.d.textContent = pad(Math.floor(sec / 86400));
     el.h.textContent = pad(Math.floor((sec % 86400) / 3600));
     el.m.textContent = pad(Math.floor((sec % 3600) / 60));

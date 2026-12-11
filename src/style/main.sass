@@ -365,7 +365,7 @@ a
     letter-spacing: .08em
     text-transform: uppercase
     color: $muted
-  &__date-sub--early
+  &__date-sub--plain
     text-transform: none
   &__date-note
     width: 100%
@@ -411,18 +411,18 @@ a
     font-size: 13px
     font-weight: 700
     letter-spacing: .04em
-  &__early
+  &__on
+    @include heavy
+    font-size: clamp(18px, 5.4vw, 28px)
+    letter-spacing: .04em
+    margin: -6px 0 4px
+  &__sub
     margin-top: 12px
-    padding-top: 12px
+    padding-top: 10px
     border-top: 1px solid rgba(0, 0, 0, .2)
-  &__dot
-    display: inline-block
-    width: 8px
-    height: 8px
-    margin-right: 8px
-    border-radius: 50%
-    background: $ink
-    vertical-align: 1px
+    font-size: 12px
+    font-weight: 700
+    letter-spacing: .04em
   .stores
     margin-top: 14px
     display: grid

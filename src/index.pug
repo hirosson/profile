@@ -1,6 +1,6 @@
 - var siteUrl = 'https://hirosson.netlify.app/'
-- var ogTitle = 'Hirosson – RAW DANCE (1st EP) 2027.01.01'
-- var ogDesc = 'Hirosson 1st EP「RAW DANCE」2027.01.01 Out on all streaming platforms.（2026.12.25 Bandcamp 先行配信）01 Talk, talk, talk / 02 Think Co-Prod.NPACHI / 03 Kru. BACKROLLLIFE'
+- var ogTitle = 'Hirosson – RAW DANCE (1st EP) 12.25 Bandcamp / 01.01 All Stores'
+- var ogDesc = 'Hirosson 1st EP「RAW DANCE」2026.12.25 Bandcamp 先行配信 / 2027.01.01 各ストアで配信（Streaming & Download）。01 Talk, talk, talk / 02 Think Co-Prod.NPACHI / 03 Kru. BACKROLLLIFE'
 - var ext = { target: '_blank', rel: 'noopener noreferrer' }
 doctype html
 html(lang="ja")
@@ -69,14 +69,19 @@ html(lang="ja")
           h1#release-title.release__title
             span.wide RAW
             span.wide DANCE
-          p.release__date
+          //- 〜12/31: 12.25 Bandcamp 先行を大きく / 1/1〜: 2027.01.01 各ストア配信を大きく（JS で切替）
+          p.release__date(data-date-early)
+            span.release__date-label Bandcamp 先行配信
+            time(datetime="2026-12-25") 2026.12.25
+            span.release__date-sub 2027.01.01 各ストアで配信（All Stores / Streaming & Download）
+            small.release__date-note ※配信日は変更になる可能性があります
+          p.release__date(data-date-all hidden)
             span.release__date-label Release
             time(datetime="2027-01-01") 2027.01.01
             span.release__date-sub All Stores / Streaming & Download
-            span.release__date-sub.release__date-sub--early 2026.12.25 先行配信（Bandcamp）
-            small.release__date-note(data-date-note) ※配信日は変更になる可能性があります
+            span.release__date-sub.release__date-sub--plain 2026.12.25 先行配信（Bandcamp）
 
-        //- 〜1/1: countdown（12/25〜 は Bandcamp 先行配信中の表示を追加）/ 1/1〜: OUT NOW + store buttons
+        //- 〜12/24: 12/25 までのカウントダウン / 12/25〜12/31: OUT NOW on Bandcamp / 1/1〜: OUT NOW + 全ストア
         .status
           .status__pre(data-pre)
             p.status__label Release in
@@ -93,12 +98,13 @@ html(lang="ja")
               .countdown__unit
                 span.countdown__num(data-s) --
                 span.countdown__cap SEC
-            .status__early(data-early hidden)
-              p.status__note
-                span.status__dot(aria-hidden="true")
-                | 先行配信中（Bandcamp）
-              .stores(data-early-stores hidden)
             .stores(data-presave hidden)
+          .status__early(data-early hidden)
+            p.status__out
+              span.wide OUT NOW
+            p.status__on on Bandcamp
+            .stores(data-early-stores hidden)
+            p.status__sub 2027.01.01 各ストアで配信
           .status__post(data-post hidden)
             p.status__out
               span.wide OUT NOW
