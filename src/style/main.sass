@@ -357,6 +357,7 @@ a
     @include heavy
     font-size: 12px
     letter-spacing: .14em
+    line-height: 1.5
     color: $muted
     width: 100%
   &__date-sub
@@ -364,6 +365,12 @@ a
     font-size: 12px
     letter-spacing: .08em
     text-transform: uppercase
+    color: $muted
+  &__date-note
+    width: 100%
+    margin-top: 2px
+    font-size: 11px
+    letter-spacing: .04em
     color: $muted
 
   &__art
@@ -404,17 +411,14 @@ a
     font-weight: 700
     letter-spacing: .04em
   &__early
-    margin-top: 12px
+    margin-top: 14px
     padding-top: 12px
     border-top: 1px solid rgba(0, 0, 0, .2)
-  &__dot
-    display: inline-block
-    width: 8px
-    height: 8px
-    margin-right: 8px
-    border-radius: 50%
-    background: $ink
-    vertical-align: 1px
+  &__bc
+    @include heavy
+    font-size: 13px
+    letter-spacing: .06em
+    line-height: 1.45
   .stores
     margin-top: 14px
     display: grid
