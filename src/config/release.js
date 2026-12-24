@@ -11,7 +11,7 @@ module.exports = {
   presave: '',
   stores: [
     // 12/25 にアルバム（トラック）URL が決まったら差し替える
-    { name: 'Bandcamp', url: 'https://hirosson.bandcamp.com', early: true },
+    { name: 'Bandcamp', url: 'https://hirosson.bandcamp.com/album/raw-dance', early: true },
     { name: 'Spotify', url: '' },
     { name: 'Apple Music', url: '' },
     { name: 'YouTube Music', url: '' },
