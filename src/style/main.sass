@@ -448,7 +448,7 @@ a
 
 .countdown
   display: grid
-  grid-template-columns: repeat(4, 1fr)
+  grid-template-columns: repeat(4, minmax(0, 1fr))
   gap: 6px
   &__unit
     display: flex
@@ -461,6 +461,9 @@ a
     font-size: clamp(32px, 10vw, 56px)
     font-variant-numeric: tabular-nums
     line-height: 1
+    // 幅の狭いスマホでは2桁の数字が列からはみ出すので、列に収まるサイズにする
+    @media (max-width: 349.98px)
+      font-size: 9.4vw
   &__cap
     @include heavy
     font-size: 10px
