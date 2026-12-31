@@ -440,15 +440,14 @@ a
       background: $cream
       border-color: $cream
       color: $ink
-    // ページが1カラムの幅では、複数のストアを縦1列に並べる
-    &:not(:only-child)
-      @media (max-width: 959.98px)
-        grid-column: 1 / -1
-        flex: 0 0 100%
+    // ページが1カラムの幅では、ボタンを枠の幅いっぱいにして縦1列に並べる
+    @media (max-width: 959.98px)
+      grid-column: 1 / -1
+      flex: 0 0 100%
 
 .countdown
   display: grid
-  grid-template-columns: repeat(4, 1fr)
+  grid-template-columns: repeat(4, minmax(0, 1fr))
   gap: 6px
   &__unit
     display: flex
@@ -461,6 +460,9 @@ a
     font-size: clamp(32px, 10vw, 56px)
     font-variant-numeric: tabular-nums
     line-height: 1
+    // 幅の狭いスマホでは2桁の数字が列からはみ出すので、列に収まるサイズにする
+    @media (max-width: 349.98px)
+      font-size: 9.4vw
   &__cap
     @include heavy
     font-size: 10px
