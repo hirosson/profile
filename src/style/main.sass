@@ -440,11 +440,10 @@ a
       background: $cream
       border-color: $cream
       color: $ink
-    // ページが1カラムの幅では、複数のストアを縦1列に並べる
-    &:not(:only-child)
-      @media (max-width: 959.98px)
-        grid-column: 1 / -1
-        flex: 0 0 100%
+    // ページが1カラムの幅では、ボタンを枠の幅いっぱいにして縦1列に並べる
+    @media (max-width: 959.98px)
+      grid-column: 1 / -1
+      flex: 0 0 100%
 
 .countdown
   display: grid
