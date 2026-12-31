@@ -425,7 +425,7 @@ a
   .stores
     margin-top: 14px
     display: grid
-    grid-template-columns: repeat(2, 1fr)
+    grid-template-columns: repeat(2, minmax(0, 1fr))
     @media (min-width: 640px)
       display: flex
   .store
@@ -440,6 +440,14 @@ a
       background: $cream
       border-color: $cream
       color: $ink
+    // 狭い画面でストアが複数並ぶとき: 文字を少し詰めて2列、360px 未満は1列
+    &:not(:only-child)
+      @media (max-width: 399.98px)
+        padding: 0 6px
+        font-size: 10px
+      @media (max-width: 359.98px)
+        grid-column: 1 / -1
+        font-size: 11px
 
 .countdown
   display: grid
