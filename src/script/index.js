@@ -4,6 +4,8 @@ import gigs from '../config/gigs';
 
 var RELEASE_AT = new Date(release.releaseAt).getTime();
 var STORES_AT = new Date(release.storesAt).getTime();
+// 1/1 以降のタブタイトル（静的な title / OGP は変えない）
+var OUT_TITLE = 'Hirosson – RAW DANCE (1st EP) | Out now on all stores';
 
 // テスト用: ?now=2026-12-16T20:00 で現在時刻を上書きできる（タイムゾーン省略時は日本時間）
 function getOffset() {
@@ -61,6 +63,7 @@ function initRelease() {
   var countLabel = root.querySelector('[data-count-label]');
   var datePre = root.querySelector('[data-date-pre]');
   var dateEp = root.querySelector('[data-date-ep]');
+  var datePrerelease = root.querySelector('[data-date-prerelease]');
   var dateNote = root.querySelector('[data-date-note]');
   if (release.presave) {
     storeLinks(root.querySelector('[data-presave]'), [{ name: 'Pre-save', url: release.presave }]);
@@ -79,6 +82,7 @@ function initRelease() {
     early.hidden = phase !== 'early';
     datePre.hidden = phase !== 'pre';
     dateEp.hidden = phase === 'pre';
+    datePrerelease.hidden = all;
     dateNote.hidden = all;
     countLabel.textContent = phase === 'pre' ? 'Pre-release in' : 'EP release in';
     root.classList.toggle('is-out', all);
@@ -91,6 +95,7 @@ function initRelease() {
       );
     }
     if (all) {
+      document.title = OUT_TITLE;
       storeLinks(stores, release.stores);
       // Bandcamp 以外のストアURLが1つでもあれば説明文は隠す（Bandcamp だけのうちは説明文も出す）
       storesNote.hidden = release.stores.some(function (s) {

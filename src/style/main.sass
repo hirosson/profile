@@ -319,7 +319,7 @@ a
   padding: 24px 16px 48px
   max-width: 1180px
   margin: 0 auto
-  grid-template-areas: "head" "status" "art" "tracks"
+  grid-template-areas: "head" "art" "status" "tracks"
   &::before
     // lime glow like the poster
     content: ''
@@ -406,6 +406,9 @@ a
     white-space: nowrap
     font-size: clamp(34px, 10.6vw, 84px)
     margin: 2px 0 10px
+    // 2カラム時は枠が狭いので、枠の内側に収まるサイズにする
+    @media (min-width: 960px)
+      font-size: clamp(52px, calc(7vw - 14px), 69px)
   &__note
     font-size: 13px
     font-weight: 700
@@ -422,7 +425,7 @@ a
   .stores
     margin-top: 14px
     display: grid
-    grid-template-columns: repeat(2, 1fr)
+    grid-template-columns: repeat(2, minmax(0, 1fr))
     @media (min-width: 640px)
       display: flex
   .store
@@ -437,6 +440,11 @@ a
       background: $cream
       border-color: $cream
       color: $ink
+    // ページが1カラムの幅では、複数のストアを縦1列に並べる
+    &:not(:only-child)
+      @media (max-width: 959.98px)
+        grid-column: 1 / -1
+        flex: 0 0 100%
 
 .countdown
   display: grid
